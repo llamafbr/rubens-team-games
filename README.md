@@ -1,0 +1,2 @@
+# Ruben’S Team Games
+Web estática del estudio. Abre index.html en un navegador o sube todos los archivos a un repositorio público llamado rubens-team-games. En Settings > Pages, selecciona Deploy from a branch, main y /(root). El catálogo se edita en games.js. Las capturas enlazan a las páginas de origen; si no están disponibles se muestra el nombre del juego. Los ports comunitarios conservan sus créditos y no se presentan como juegos originales del estudio. La publicación y el funcionamiento de los recursos remotos deben comprobarse tras el despliegue.
