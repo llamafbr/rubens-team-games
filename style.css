@@ -126,6 +126,19 @@ h2 { font-size: clamp(3.35rem, 7vw, 7.3rem); line-height: .87; letter-spacing: -
 .team { display: grid; gap: 4px; margin-top: 24px; }
 .team strong { border-top: 1px solid #48533d; padding-top: 10px; }
 .team span { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+.history {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 95px);
+  border-top: 1px solid var(--line);
+}
+.history h2 { font-size: clamp(3rem, 6.4vw, 6.6rem); text-wrap: initial; }
+.history h2 em { display: block; }
+.history-copy { display: grid; gap: 1.15rem; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+.history-copy > p:first-child { color: var(--paper); font-size: 1.18rem; }
+.history-copy strong { color: var(--paper); }
+.history-signoff { display: grid; gap: .55rem; margin-top: .5rem; border-left: 2px solid var(--accent); padding-left: 1.25rem; }
+.history-signoff p:first-child strong { color: var(--accent); font: 800 clamp(1.7rem, 3.2vw, 2.8rem)/1.07 var(--display); }
 footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 30px var(--gutter); border-top: 1px solid var(--line); }
 footer p { max-width: 54ch; color: var(--muted); font-size: .86rem; }
 footer > a { white-space: nowrap; }
@@ -165,7 +178,7 @@ dialog::backdrop { background: #080b06de; backdrop-filter: blur(5px); }
   .hero-credit { position: static; padding: 0 0 0 12px; }
   h1 { font-size: clamp(4.1rem, 14vw, 6.5rem); }
   .section-top { flex-direction: column; align-items: start; gap: 12px; }
-  .studio-grid { grid-template-columns: 1fr; }
+  .studio-grid, .history { grid-template-columns: 1fr; }
   footer { flex-direction: column; align-items: start; }
 }
 @media (max-width: 520px) {
