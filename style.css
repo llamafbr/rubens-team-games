@@ -112,6 +112,21 @@ h2 { font-size: clamp(3.35rem, 7vw, 7.3rem); line-height: .87; letter-spacing: -
 .text-button:hover { border-color: var(--accent); }
 .news-grid a:hover, footer > a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+.projects { border-top: 1px solid var(--line); }
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.project img { display: block; width: 100%; height: auto; }
+.project-info { padding: clamp(22px, 4vw, 58px); }
+.project-info h3 { margin: 8px 0 14px; font: 800 clamp(2.6rem, 5vw, 5rem)/.95 var(--display); }
+.project-info > p:last-child { max-width: 39ch; color: var(--muted); }
+
 .news { border-top: 1px solid var(--line); }
 .news-grid { border-top: 1px solid var(--line); }
 .news-grid article { display: grid; grid-template-columns: minmax(120px, .75fr) minmax(155px, 1.1fr) 1.6fr auto; align-items: center; gap: 18px; padding: 23px 0; border-bottom: 1px solid var(--line); }
@@ -162,6 +177,7 @@ dialog::backdrop { background: #080b06de; backdrop-filter: blur(5px); }
   .news-grid article { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
+  .project { grid-template-columns: 1fr; }
   #detail-body { grid-template-columns: 1fr; }
   dialog .cover { border-radius: 17px 17px 0 0; min-height: 0; }
   dialog .cover img { max-height: 48dvh; }
