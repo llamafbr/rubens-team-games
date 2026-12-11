@@ -1,1 +1,128 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101114"><meta name="description" content="Ruben’S Team Games: videojuegos independientes y proyectos de la comunidad."><title>Ruben’S Team Games — Videojuegos</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#games">Saltar al catálogo</a><header><a class="brand" href="#inicio"><img src="https://r1b2d1n2-glitch.github.io/pokesurvivor_port/rubens-team-games.png" alt="" onerror="this.hidden=true"><span>RUBEN’S<br><b>TEAM GAMES</b></span></a><nav aria-label="Principal"><a href="#games">Videojuegos</a><a href="#news">Novedades</a><a href="#studio">El estudio</a></nav><a class="github" href="https://github.com/llamafbr">GitHub ↗</a></header><main id="inicio"><section class="hero"><div class="hero-image"></div><div class="hero-content"><div class="kicker"><span></span> ESTUDIO INDEPENDIENTE · CATÁLOGO 01</div><h1>Jugamos.<br>Creamos.<br><em>Compartimos.</em></h1><p>Videojuegos hechos por gente que disfruta creando. Descubre nuestros proyectos y las aportaciones de nuestra comunidad.</p><a class="primary" href="#games">Explorar videojuegos <span>↘</span></a></div><div class="hero-credit"><span>PROYECTO DESTACADO / 01</span><strong>NEW BASKET RANDOM 3DS</strong><a href="https://llamafbr.github.io/new-basket-random-3ds/">Descubrir el juego ↗</a></div></section><section class="catalog wrap" id="games"><div class="section-top"><div><div class="kicker">01 / NUESTROS PROYECTOS</div><h2>Encuentra tu<br>próximo juego.</h2></div><p>Tres proyectos, distintas formas de jugar. Explora el catálogo y accede a las páginas de cada desarrollador.</p></div><div class="filters" aria-label="Filtrar catálogo"><button class="active" data-filter="all" aria-pressed="true">Todos <sup>03</sup></button><button data-filter="studio" aria-pressed="false">Del estudio</button><button data-filter="community" aria-pressed="false">Comunidad</button></div><div id="game-grid" class="game-grid"></div><noscript>Activa JavaScript para ver el catálogo. <a href="https://llamafbr.github.io/new-basket-random-3ds/">Basket Random</a> · <a href="https://r1b2d1n2-glitch.github.io/pokesurvivor_port/">PokéSurvivor</a> · <a href="https://r1b2d1n2-glitch.github.io/pokesocer_port/">PokéSoccer</a></noscript></section><section class="news wrap" id="news"><div class="kicker">02 / NOVEDADES</div><div class="section-top"><h2>En desarrollo.</h2><p>Consulta las versiones y notas de cada proyecto en sus repositorios.</p></div><div class="news-grid"><article><span>NEW BASKET RANDOM 3DS</span><h3>Beta v1.40</h3><p>Revancha y control: mejoras en saltos, rebotes y sesiones locales.</p><a href="https://github.com/llamafbr/new-basket-random-3ds/releases/tag/v1.40">Notas de la versión ↗</a></article><article><span>POKÉSURVIVOR PORT</span><h3>Versiones de escritorio</h3><p>Consulta los paquetes disponibles y las novedades del port.</p><a href="https://github.com/r1b2d1n2-glitch/pokesurvivor_port/releases">Ver versiones ↗</a></article><article><span>POKÉSOCCER OFFLINE</span><h3>Carrera sin conexión</h3><p>Edición comunitaria de escritorio del mánager de fútbol Pokémon.</p><a href="https://github.com/r1b2d1n2-glitch/pokesocer_port/releases">Ver versiones ↗</a></article></div></section><section class="studio wrap" id="studio"><div class="kicker">03 / EL ESTUDIO</div><div class="studio-grid"><h2>Una pasión.<br><em>Muchas ideas.</em></h2><div><p>Ruben’S Team Games reúne el trabajo propio y proyectos de colaboradores en un mismo escaparate. Cada juego conserva su identidad, su repositorio y sus autores.</p><div class="team"><strong>Rubén Martínez</strong><span>Desarrollo · NEW BASKET RANDOM 3DS</span><strong>r1b2d1n2-glitch</strong><span>Colaborador · Ports comunitarios</span></div></div></div></section></main><footer><div class="brand"><span>RUBEN’S<br><b>TEAM GAMES</b></span></div><p>Proyectos independientes y comunitarios. Los juegos y recursos de terceros pertenecen a sus respectivos autores y titulares.</p><a href="https://github.com/llamafbr">GitHub ↗</a></footer><dialog id="details" aria-labelledby="detail-title"><button class="close" aria-label="Cerrar">×</button><div id="detail-body"></div></dialog><script src="games.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111310">
+<meta name="description" content="Ruben’S Team Games: videojuegos independientes y proyectos de la comunidad.">
+<title>Ruben’S Team Games — Videojuegos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#games">Saltar al catálogo</a>
+<header>
+<a class="brand" href="#inicio">
+<img src="https://r1b2d1n2-glitch.github.io/pokesurvivor_port/rubens-team-games.png" alt="" onerror="this.hidden=true">
+<span>RUBEN’S<br>
+<b>TEAM GAMES</b>
+</span>
+</a>
+<nav aria-label="Principal">
+<a href="#games">Videojuegos</a>
+<a href="#news">Novedades</a>
+<a href="#studio">El estudio</a>
+</nav>
+<a class="github" href="https://github.com/llamafbr">GitHub</a>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="hero-image">
+</div>
+<div class="hero-content">
+<div class="kicker">Estudio independiente</div>
+<h1>Jugamos.<br>Creamos.<br>
+<em>Compartimos.</em>
+</h1>
+<p>Videojuegos hechos por gente que disfruta creando. Descubre nuestros proyectos y las aportaciones de nuestra comunidad.</p>
+<a class="primary" href="#games">Explorar videojuegos</a>
+</div>
+<div class="hero-credit">
+<span>Juego destacado</span>
+<strong>NEW BASKET RANDOM 3DS</strong>
+<a href="https://llamafbr.github.io/new-basket-random-3ds/">Descubrir el juego</a>
+</div>
+</section>
+<section class="catalog wrap" id="games">
+<div class="section-top">
+<div>
+<h2>Videojuegos</h2>
+</div>
+<p>Tres proyectos, distintas formas de jugar. Explora el catálogo y accede a las páginas de cada desarrollador.</p>
+</div>
+<div class="filters" aria-label="Filtrar catálogo">
+<button class="active" data-filter="all" aria-pressed="true">Todos</button>
+<button data-filter="studio" aria-pressed="false">Del estudio</button>
+<button data-filter="community" aria-pressed="false">Comunidad</button>
+</div>
+<div id="game-grid" class="game-grid">
+</div>
+<noscript>Activa JavaScript para ver el catálogo. <a href="https://llamafbr.github.io/new-basket-random-3ds/">Basket Random</a> · <a href="https://r1b2d1n2-glitch.github.io/pokesurvivor_port/">PokéSurvivor</a> · <a href="https://r1b2d1n2-glitch.github.io/pokesocer_port/">PokéSoccer</a>
+</noscript>
+</section>
+<section class="news wrap" id="news">
+<div class="section-top">
+<h2>Novedades</h2>
+<p>Consulta las versiones y notas de cada proyecto en sus repositorios.</p>
+</div>
+<div class="news-grid">
+<article>
+<span>NEW BASKET RANDOM 3DS</span>
+<h3>Beta v1.40</h3>
+<p>Revancha y control: mejoras en saltos, rebotes y sesiones locales.</p>
+<a href="https://github.com/llamafbr/new-basket-random-3ds/releases/tag/v1.40">Notas de la versión</a>
+</article>
+<article>
+<span>POKÉSURVIVOR PORT</span>
+<h3>Versiones de escritorio</h3>
+<p>Consulta los paquetes disponibles y las novedades del port.</p>
+<a href="https://github.com/r1b2d1n2-glitch/pokesurvivor_port/releases">Ver versiones</a>
+</article>
+<article>
+<span>POKÉSOCCER OFFLINE</span>
+<h3>Carrera sin conexión</h3>
+<p>Edición comunitaria de escritorio del mánager de fútbol Pokémon.</p>
+<a href="https://github.com/r1b2d1n2-glitch/pokesocer_port/releases">Ver versiones</a>
+</article>
+</div>
+</section>
+<section class="studio wrap" id="studio">
+<div class="kicker">El estudio</div>
+<div class="studio-grid">
+<h2>Una pasión.<br>
+<em>Muchas ideas.</em>
+</h2>
+<div>
+<p>Ruben’S Team Games reúne el trabajo propio y proyectos de colaboradores en un mismo escaparate. Cada juego conserva su identidad, su repositorio y sus autores.</p>
+<div class="team">
+<strong>Rubén Martínez</strong>
+<span>Desarrollo · NEW BASKET RANDOM 3DS</span>
+<strong>r1b2d1n2-glitch</strong>
+<span>Colaborador · Ports comunitarios</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="brand">
+<span>RUBEN’S<br>
+<b>TEAM GAMES</b>
+</span>
+</div>
+<p>Proyectos independientes y comunitarios. Los juegos y recursos de terceros pertenecen a sus respectivos autores y titulares.</p>
+<a href="https://github.com/llamafbr">GitHub</a>
+</footer>
+<dialog id="details" aria-labelledby="detail-title">
+<button class="close" aria-label="Cerrar">×</button>
+<div id="detail-body">
+</div>
+</dialog>
+<script src="games.js">
+</script>
+<script src="app.js">
+</script>
+</body>
+</html>
