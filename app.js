@@ -20,6 +20,10 @@ function link(text, url, className) {
 function cover(game, loading = 'lazy') {
   const box = make('div', 'cover');
   box.style.setProperty('--game-color', game.color);
+  if (!game.image) {
+    box.append(make('span', 'fallback', game.name));
+    return box;
+  }
   const image = make('img');
   image.alt = 'Captura de ' + game.name;
   image.loading = loading;
@@ -45,52 +49,36 @@ function details(game, button) {
   title.id = 'detail-title';
 
   const actions = make('div', 'detail-actions');
-  actions.append(gameWebsite(game), link('Repositorio en GitHub', game.repo, 'secondary'));
+  actions.append(
+    link('Ver descargas', game.releases, 'primary'),
+    gameWebsite(game),
+    link('Repositorio en GitHub', game.repo, 'secondary'),
+  );
+
+  const features = make('ul', 'detail-features');
+  for (const feature of game.features) features.append(make('li', '', feature));
 
   info.append(
     make('div', 'kicker', game.tag),
     title,
     make('p', '', game.description),
+    features,
+    make('p', 'platforms', 'Plataformas: ' + game.platforms),
     actions,
-    make('p', 'platforms', game.platforms),
     make('p', 'credit', game.credit),
   );
   body.replaceChildren(cover(game, 'eager'), info);
   dialog.showModal();
 }
 
-function render(filter) {
-  grid.replaceChildren();
-  grid.dataset.filter = filter;
+const gamesById = new Map(games.map(game => [game.id, game]));
 
-  for (const game of games.filter(game => filter === 'all' || filter === game.type)) {
-    const card = make('article', 'game');
-    card.dataset.type = game.type;
-
-    const screenshot = make('button', 'cover-button');
-    screenshot.type = 'button';
-    screenshot.setAttribute('aria-label', 'Ver ficha de ' + game.name);
-    screenshot.append(cover(game));
-    screenshot.addEventListener('click', () => details(game, screenshot));
-
-    const actions = make('div', 'actions');
-    const more = make('button', 'text-button', 'Ver ficha');
-    more.type = 'button';
-    more.addEventListener('click', () => details(game, more));
-    actions.append(gameWebsite(game), more);
-
-    const info = make('div', 'game-info');
-    info.append(
-      make('div', 'kicker', game.tag),
-      make('h3', '', game.name),
-      make('p', '', game.description),
-      make('p', 'platforms', game.platforms),
-      actions,
-    );
-    card.append(screenshot, info);
-    grid.append(card);
-  }
-}
+grid.addEventListener('click', event => {
+  const button = event.target.closest('button[data-game]');
+  if (!button) return;
+  const game = gamesById.get(button.dataset.game);
+  if (game) details(game, button);
+});
 
 for (const button of filters) {
   button.addEventListener('click', () => {
@@ -98,7 +86,16 @@ for (const button of filters) {
       filter.classList.toggle('active', filter === button);
       filter.setAttribute('aria-pressed', String(filter === button));
     }
-    render(button.dataset.filter);
+    for (const card of grid.children) {
+      card.hidden = button.dataset.filter !== 'all' && card.dataset.type !== button.dataset.filter;
+    }
+  });
+}
+
+for (const anchor of document.querySelectorAll('[data-hero-game]')) {
+  anchor.addEventListener('click', () => {
+    const target = document.getElementById(anchor.hash.slice(1));
+    if (target?.hidden) filters[0].click();
   });
 }
 
@@ -107,4 +104,13 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener('close', () => previous?.focus());
-render('all');
+
+
+for (const image of grid.querySelectorAll('img')) {
+  const showFallback = () => {
+    image.hidden = true;
+    image.nextElementSibling.hidden = false;
+  };
+  if (image.complete && !image.naturalWidth) showFallback();
+  image.addEventListener('error', showFallback, { once: true });
+}
