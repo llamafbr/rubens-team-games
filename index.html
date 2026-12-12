@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#games">Saltar al catálogo</a>
@@ -48,7 +48,11 @@
     <a class="primary" href="#games">Explorar videojuegos</a>
   </div>
 </section>
-<section class="hero-gallery" aria-label="Los tres juegos del catálogo">
+<section class="hero-gallery" aria-label="Juegos del catálogo">
+  <a class="hero-panel hero-panel-elmore" href="#game-elmore-despues-del-timbre" data-hero-game aria-label="Ver juego: Elmore después del timbre">
+    <img src="/media/elmore-catalog-cover.webp" alt="" width="1086" height="1448" decoding="async">
+    <span>Ver juego</span>
+  </a>
   <a class="hero-panel" href="#game-pokesurvivor" data-hero-game aria-label="Ver juego: PokéSurvivor Port">
     <img src="/media/poster-pokesurvivor.jpg" alt="" width="880" height="1100">
     <span>Ver juego</span>
@@ -75,6 +79,24 @@
 <button data-filter="community" aria-pressed="false">Comunidad</button>
 </div>
 <div id="game-grid" class="game-grid">
+<article id="game-elmore-despues-del-timbre" class="game" data-type="studio">
+  <button type="button" class="cover-button" data-game="elmore-despues-del-timbre" aria-label="Ver ficha de Elmore después del timbre">
+    <div class="cover" style="--game-color: #42236e">
+      <img src="/media/elmore-catalog-cover.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"><span class="fallback" hidden>Elmore después del timbre</span>
+    </div>
+  </button>
+  <div class="game-info">
+    <div class="kicker">ESTUDIO · TERROR · BETA 2.0</div>
+    <h3>Elmore después del timbre</h3>
+    <p>Vigila el instituto después de la feria y sobrevive a cinco animatrónicos hasta las 06:00. La beta incluye dos noches y un anuario ilustrado.</p>
+    <p class="platforms">Navegador / Windows / Linux</p>
+    <div class="actions">
+      <a class="primary" href="https://llamafbr.github.io/elmore-despues-del-timbre/" aria-label="Visitar web del juego: Elmore después del timbre">Visitar web del juego</a>
+      <button type="button" class="text-button" data-game="elmore-despues-del-timbre">Ver ficha</button>
+    </div>
+    <a class="game-download secondary" href="https://llamafbr.github.io/elmore-despues-del-timbre/#descargas" aria-label="Descargas de Elmore después del timbre">Ver descargas</a>
+  </div>
+</article>
 <article id="game-new-basket-random-3ds" class="game" data-type="studio">
   <button type="button" class="cover-button" data-game="new-basket-random-3ds" aria-label="Ver ficha de NEW BASKET RANDOM 3DS">
     <div class="cover" style="--game-color: #b77748">
@@ -229,7 +251,7 @@
 <div id="detail-body">
 </div>
 </dialog>
-<script src="/games.js?v=vertical-12"></script>
+<script src="/games.js?v=elmore-2"></script>
 <script src="/app.js?v=portada-20261212">
 </script>
 </body>

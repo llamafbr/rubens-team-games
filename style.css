@@ -210,7 +210,7 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
 .hero-intro p { max-width: 39ch; }
 .hero-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3px;
   max-width: 1920px;
   margin-inline: auto;
@@ -270,5 +270,8 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
 .project-loop div { padding-top: 8px; border-top: 1px solid #665565; }
 .project-loop dt { color: var(--accent); font-weight: 800; }
 .project-loop dd { margin: 0; color: #ded0d8; font-size: .91rem; }
+.hero-panel-elmore { background: #100d25; }
+.hero-panel-elmore img { object-fit: contain; }
+@media (min-width: 681px) and (max-width: 1000px) { .hero-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .hero-gallery { grid-template-columns: 1fr; gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .hero-panel:hover img, .hero-panel:focus-visible img { transform: none; } }

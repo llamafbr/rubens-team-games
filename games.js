@@ -1,5 +1,26 @@
 const games = [
   {
+    "id": "elmore-despues-del-timbre",
+    "name": "Elmore después del timbre",
+    "type": "studio",
+    "tag": "ESTUDIO · TERROR · BETA 2.0",
+    "image": "/media/elmore-catalog-cover.webp",
+    "platforms": "Navegador / Windows / Linux",
+    "description": "Vigila el instituto después de la feria y sobrevive a cinco animatrónicos hasta las 06:00.",
+    "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
+    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/",
+    "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
+    "color": "#42236e",
+    "features": [
+      "Completa dos noches de vigilancia.",
+      "Repara las cámaras cuando fallen en la noche 02.",
+      "Consulta los controles en el anuario ilustrado."
+    ],
+    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/#descargas",
+    "banner": "/media/elmore-catalog-cover.webp",
+    "cover": "/media/elmore-catalog-cover.webp"
+  },
+  {
     "id": "new-basket-random-3ds",
     "name": "NEW BASKET RANDOM 3DS",
     "type": "studio",
