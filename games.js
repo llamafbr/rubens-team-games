@@ -3,21 +3,23 @@ const games = [
     "id": "elmore-despues-del-timbre",
     "name": "Elmore después del timbre",
     "type": "studio",
-    "tag": "ESTUDIO · TERROR · BETA 2.0",
+    "tag": "ESTUDIO · TERROR · BETA 3.1",
     "image": "/media/elmore-game-logo.webp",
     "imageAlt": "Logo de Elmore después del timbre",
     "platforms": "Navegador / Windows / Linux",
-    "description": "Vigila el instituto después de la feria y sobrevive a cinco animatrónicos hasta las 06:00.",
+    "description": "Siete noches de terror, un archivo de pruebas y seis finales. La beta 3.1 estrena el menú del pasillo, la nueva mezcla de audio y la continuación de turnos.",
     "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
-    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/",
+    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=audio-31",
     "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
     "color": "#42236e",
     "features": [
       "Completa dos noches de vigilancia.",
       "Repara las cámaras cuando fallen en la noche 02.",
-      "Consulta los controles en el anuario ilustrado."
+      "Consulta los controles en el anuario ilustrado.",
+      "Ajusta música, ambiente, efectos y voces por separado.",
+      "Vuelve a un turno guardado desde el menú principal."
     ],
-    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/#descargas",
+    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=audio-31#descargas",
     "banner": "/media/elmore-catalog-cover.webp",
     "cover": "/media/elmore-catalog-cover.webp"
   },
