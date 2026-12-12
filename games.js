@@ -17,7 +17,7 @@ const games = [
       "Supera tu racha en el modo Túnel infinito."
     ],
     "releases": "https://llamafbr.github.io/new-basket-random-3ds/#descargas",
-    "banner": "/media/banner-basket.jpg",
+    "banner": "/media/poster-basket.jpg",
     "cover": "/media/cover-basket.jpg"
   },
   {
@@ -38,7 +38,7 @@ const games = [
       "Utiliza mandos compatibles."
     ],
     "releases": "https://github.com/r1b2d1n2-glitch/pokesurvivor_port/releases",
-    "banner": "/media/banner-pokesurvivor.jpg",
+    "banner": "/media/poster-pokesurvivor.jpg",
     "cover": "/media/cover-pokesurvivor.jpg"
   },
   {
@@ -59,7 +59,7 @@ const games = [
       "Consulta los paquetes para escritorio y Android."
     ],
     "releases": "https://github.com/r1b2d1n2-glitch/pokesocer_port/releases",
-    "banner": "/media/banner-pokesoccer.jpg",
+    "banner": "/media/cover-pokesoccer.jpg",
     "cover": "/media/cover-pokesoccer.jpg"
   }
 ];
