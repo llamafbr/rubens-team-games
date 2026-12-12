@@ -25,7 +25,7 @@ function cover(game, loading = 'lazy') {
     return box;
   }
   const image = make('img');
-  image.alt = 'Captura de ' + game.name;
+  image.alt = game.imageAlt || 'Captura de ' + game.name;
   image.loading = loading;
   image.addEventListener('error', () => {
     image.hidden = true;

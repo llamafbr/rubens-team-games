@@ -275,3 +275,7 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
 @media (min-width: 681px) and (max-width: 1000px) { .hero-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .hero-gallery { grid-template-columns: 1fr; gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .hero-panel:hover img, .hero-panel:focus-visible img { transform: none; } }
+
+.game-title-with-logo { display: flex; align-items: center; gap: 12px; }
+.game-title-with-logo img { display: block; flex: 0 0 60px; width: 60px; height: 60px; object-fit: contain; border-radius: 6px; }
+.game-title-with-logo h3 { margin: 0; }
