@@ -120,9 +120,17 @@ main { background: radial-gradient(ellipse at 86% 0, #263352 0, transparent 37re
   overflow: clip;
   border: 1px solid #65513f;
   border-radius: 18px;
-  background: #292430;
+  background: radial-gradient(ellipse at 29% 42%, #30291f 0%, #211a23 52%, #1b1721 85%);
 }
-.project img { display: block; width: 100%; height: auto; }
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 83%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 91%, transparent);
+  mask-composite: intersect;
+}
 .project-info { padding: clamp(24px, 5vw, 74px); }
 .project-info .kicker { color: var(--accent); }
 .project-info h3 { margin: 8px 0 14px; font-size: clamp(2.8rem, 6vw, 6rem); font-weight: 800; }
@@ -173,6 +181,11 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
   .hero h1 { font-size: min(12.5cqi, 5.5rem); }
   .section-top { flex-direction: column; align-items: start; gap: 12px; }
   .project, .studio-grid, .history, #detail-body { grid-template-columns: 1fr; }
+  .project img {
+    mask-image:
+      linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+      linear-gradient(to bottom, transparent, #000 8%, #000 84%, transparent);
+  }
   .news-grid { grid-template-columns: 1fr; }
   footer { flex-direction: column; align-items: start; }
   dialog .cover { border-radius: 15px 15px 0 0; min-height: 0; }
