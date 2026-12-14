@@ -3,13 +3,13 @@ const games = [
     "id": "elmore-despues-del-timbre",
     "name": "Elmore después del timbre",
     "type": "studio",
-    "tag": "ESTUDIO · TERROR · BETA 3.7.2",
+    "tag": "ESTUDIO · TERROR · BETA 3.8 · HUD V1",
     "image": "/media/elmore-game-logo.webp",
     "imageAlt": "Logo de Elmore después del timbre",
     "platforms": "Navegador / Windows / Linux",
-    "description": "Siete noches de terror con trece cámaras, una conserjería interactiva y un archivo de pruebas con seis desenlaces. En la Beta 3.7.2 puedes inspeccionar los siete objetos de la conserjería y activar la pantalla completa desde la barra superior.",
+    "description": "Siete noches de terror con trece cámaras, una conserjería interactiva y un archivo de pruebas con seis desenlaces. Immersive HUD V1 lleva la conserjería a pantalla completa y reúne los trece canales en un plano de vigilancia.",
     "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
-    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/",
+    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=hud-v1",
     "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
     "color": "#42236e",
     "features": [
@@ -18,7 +18,7 @@ const games = [
       "Desbloquea seis recuerdos jugables, seis desenlaces y cuatro modos extra.",
       "Continúa el turno guardado y ajusta el audio, los subtítulos y los controles."
     ],
-    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/#descargas",
+    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=hud-v1#descargas",
     "banner": "/media/elmore-catalog-cover.webp",
     "cover": "/media/elmore-catalog-cover.webp"
   },
