@@ -3,13 +3,13 @@ const games = [
     "id": "elmore-despues-del-timbre",
     "name": "Elmore después del timbre",
     "type": "studio",
-    "tag": "ESTUDIO · TERROR · BETA 3.8 · NO ESCAPE",
+    "tag": "ESTUDIO · TERROR · BETA 3.9.1 · NO ESCAPE",
     "image": "/media/elmore-game-logo.webp",
     "imageAlt": "Logo de Elmore después del timbre",
     "platforms": "Navegador / Windows / Linux",
-    "description": "Sobrevive siete noches entre trece cámaras y ocho animatrónicos. En NO ESCAPE, el apagón deja la conserjería a oscuras y apenas se distingue quién se acerca.",
+    "description": "Sobrevive siete noches entre trece cámaras y ocho animatrónicos. La conserjería estrena una mesa más compacta, una puerta de acero envejecido y un indicador de barreras más discreto.",
     "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
-    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=no-escape-night",
+    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.9.1",
     "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
     "color": "#42236e",
     "features": [
@@ -19,7 +19,7 @@ const games = [
       "Desbloquea seis recuerdos jugables, seis desenlaces y cuatro modos extra.",
       "Continúa el turno guardado y ajusta el audio, los subtítulos y los controles."
     ],
-    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=no-escape-night#descargas",
+    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.9.1#descargas",
     "banner": "/media/elmore-catalog-cover.webp",
     "cover": "/media/elmore-catalog-cover.webp"
   },
