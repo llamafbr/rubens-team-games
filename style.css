@@ -278,3 +278,17 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
 .game-title-with-logo { display: flex; align-items: center; gap: 12px; }
 .game-title-with-logo img { display: block; flex: 0 0 60px; width: 60px; height: 60px; object-fit: contain; border-radius: 6px; }
 .game-title-with-logo h3 { margin: 0; }
+
+/* Descargas nativas de Después del Timbre — Beta de escritorio 3.16.0 */
+.native-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 0}
+.native-downloads .native-download{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid #6c5a73;border-radius:8px;background:#1b1729;color:#f2e7dc;text-align:center;text-decoration:none;font-size:.81rem;font-weight:750;line-height:1.35;transition:background .16s,border-color .16s}
+.native-downloads .native-download:hover,.native-downloads .native-download:focus-visible{background:#372640;border-color:#e4b390}
+.native-downloads .native-download.primary{background:#7d3940;border-color:#b56e5b;color:white}
+.native-downloads .native-download.primary:hover{background:#985050}
+.native-download-note{color:#b4a7b3;font-size:.76rem;line-height:1.6;margin:10px 0 0}
+.platform-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.platform-downloads:empty{display:none}
+.platform-downloads-title{grid-column:1/-1;color:#e5b892;font-weight:800;font-size:.75rem;letter-spacing:.08em;margin:0}
+.platform-download{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #5e526e;border-radius:7px;background:#151525;color:#eee8eb;text-align:center;text-decoration:none;padding:10px 12px;font-size:.78rem;font-weight:750}
+.platform-download:hover,.platform-download:focus-visible{border-color:#e9a98e;background:#2c2232}
+@media (max-width:540px){.native-downloads,.platform-downloads{grid-template-columns:1fr}}
