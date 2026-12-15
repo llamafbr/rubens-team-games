@@ -3,11 +3,11 @@ const games = [
     "id": "elmore-despues-del-timbre",
     "name": "Elmore después del timbre",
     "type": "studio",
-    "tag": "ESTUDIO · TERROR · BETA 3.15.3 · NO ESCAPE",
+    "tag": "ESTUDIO · TERROR · BETA ESCRITORIO 3.16.0 · NO ESCAPE",
     "image": "/media/elmore-game-logo.webp",
     "imageAlt": "Logo de Elmore después del timbre",
-    "platforms": "Navegador / Windows / Linux",
-    "description": "Sobrevive siete noches entre trece cámaras HD y ocho animatrónicos. Novedad Beta 3.15.3: tras las seis campanadas grabadas de las 06:00, la televisión antigua reproduce siete minijuegos con un HUD integrado, letras legibles, icono oficial y ampliación desde su mando físico. Recuperar cada recuerdo es imprescindible para avanzar en la historia. Esconderte del Director Brown ahora abre una escena cinematográfica bajo la mesa con cámara libre, cuatro variantes de terror y una retirada articulada más realista. También se mantienen Falsa Calma y Doble Pesadilla, junto a todas las partidas guardadas.",
+    "platforms": "Navegador / Windows / Linux / Steam Deck / macOS",
+    "description": "Sobrevive siete noches entre trece cámaras HD y ocho animatrónicos. Novedad Beta 3.16.0 de escritorio: ejecutables nativos para Windows, Linux/Steam Deck y macOS. El navegador continúa en la Beta 3.15.3. Tras las seis campanadas grabadas de las 06:00, la televisión antigua reproduce siete minijuegos con un HUD integrado, letras legibles, icono oficial y ampliación desde su mando físico. Recuperar cada recuerdo es imprescindible para avanzar en la historia. Esconderte del Director Brown ahora abre una escena cinematográfica bajo la mesa con cámara libre, cuatro variantes de terror y una retirada articulada más realista. También se mantienen Falsa Calma y Doble Pesadilla, junto a todas las partidas guardadas.",
     "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
     "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.3",
     "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
@@ -25,7 +25,13 @@ const games = [
       "Desbloquea seis recuerdos jugables, seis desenlaces y cuatro modos extra.",
       "Continúa el turno guardado y ajusta el audio, los subtítulos y los controles."
     ],
-    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.3#descargas",
+    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.16.0#descargas",
+    "downloads": [
+      {"label":"Windows (.exe)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Windows-x64.exe"},
+      {"label":"Linux / Steam Deck (.AppImage)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Linux-x86_64.AppImage"},
+      {"label":"macOS (.dmg)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-macOS-universal.dmg"},
+      {"label":"Jugar en navegador","url":"https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.15.3"}
+    ],
     "banner": "/media/elmore-catalog-cover.webp",
     "cover": "/media/elmore-catalog-cover.webp"
   },
