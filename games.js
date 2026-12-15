@@ -3,13 +3,13 @@ const games = [
     "id": "elmore-despues-del-timbre",
     "name": "Elmore después del timbre",
     "type": "studio",
-    "tag": "ESTUDIO · TERROR · BETA 3.15.0 · NO ESCAPE",
+    "tag": "ESTUDIO · TERROR · BETA 3.15.1 · NO ESCAPE",
     "image": "/media/elmore-game-logo.webp",
     "imageAlt": "Logo de Elmore después del timbre",
     "platforms": "Navegador / Windows / Linux",
-    "description": "Sobrevive siete noches entre trece cámaras HD y ocho animatrónicos. Novedad Beta 3.15.0: tras las campanadas de las 06:00, una televisión antigua reproduce siete minijuegos diferentes dentro de la conserjería apagada. Recuperar cada recuerdo es necesario para avanzar en la historia. Esconderte del Director Brown ahora abre una escena cinematográfica bajo la mesa con cámara libre, cuatro variantes de terror y una retirada articulada más realista. También se mantienen Falsa Calma y Doble Pesadilla, junto a todas las partidas guardadas.",
+    "description": "Sobrevive siete noches entre trece cámaras HD y ocho animatrónicos. Novedad Beta 3.15.1: tras las campanadas de las 06:00, una televisión antigua reproduce siete minijuegos diferentes dentro de la conserjería apagada. Recuperar cada recuerdo es necesario para avanzar en la historia. Esconderte del Director Brown ahora abre una escena cinematográfica bajo la mesa con cámara libre, cuatro variantes de terror y una retirada articulada más realista. También se mantienen Falsa Calma y Doble Pesadilla, junto a todas las partidas guardadas.",
     "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
-    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.0",
+    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.1",
     "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
     "color": "#42236e",
     "features": [
@@ -25,7 +25,7 @@ const games = [
       "Desbloquea seis recuerdos jugables, seis desenlaces y cuatro modos extra.",
       "Continúa el turno guardado y ajusta el audio, los subtítulos y los controles."
     ],
-    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.0#descargas",
+    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.1#descargas",
     "banner": "/media/elmore-catalog-cover.webp",
     "cover": "/media/elmore-catalog-cover.webp"
   },
