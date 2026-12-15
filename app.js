@@ -55,6 +55,16 @@ function details(game, button) {
     link('Repositorio en GitHub', game.repo, 'secondary'),
   );
 
+  const platformDownloads = make('div', 'platform-downloads');
+  if (Array.isArray(game.downloads) && game.downloads.length) {
+    platformDownloads.append(make('p', 'platform-downloads-title', 'ELIGE DÓNDE JUGAR'));
+    for (const option of game.downloads) {
+      const item = link(option.label, option.url, 'platform-download');
+      item.setAttribute('aria-label', 'Abrir '+option.label+' de '+game.name);
+      platformDownloads.append(item);
+    }
+  }
+
   const features = make('ul', 'detail-features');
   for (const feature of game.features) features.append(make('li', '', feature));
 
@@ -64,6 +74,7 @@ function details(game, button) {
     make('p', '', game.description),
     features,
     make('p', 'platforms', 'Plataformas: ' + game.platforms),
+    platformDownloads,
     actions,
     make('p', 'credit', game.credit),
   );
