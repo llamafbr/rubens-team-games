@@ -1,10 +1,26 @@
 name: Publicar catalogo en OVHcloud (manual)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'games.js'
+      - 'app.js'
+      - 'style.css'
+      - 'media/**'
+      - 'sitemap.xml'
+      - 'google*.html'
+      - 'openai-business-profile-*.html'
+      - '.github/workflows/deploy-ovh.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: rubensteamgames-ovh-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -26,6 +42,7 @@ jobs:
           test -n "$OVH_FTP_USER" || { echo "Falta OVH_FTP_USER en Secrets"; exit 1; }
           test -n "$OVH_FTP_PASSWORD" || { echo "Falta OVH_FTP_PASSWORD en Secrets"; exit 1; }
           test -n "$OVH_WEB_ROOT" || { echo "Falta OVH_WEB_ROOT en Variables (carpeta raiz en Mis sitios)"; exit 1; }
+          case "$OVH_WEB_ROOT" in '.'|'/'|'..'|*'..'*) echo 'La carpeta remota no puede ser raiz generica ni contener ..'; exit 1 ;; esac
           test -f index.html && test -f games.js && test -f app.js
       - name: Instalar cliente FTPS seguro
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
@@ -33,6 +50,9 @@ jobs:
         shell: bash
         run: |
           lftp -u "$OVH_FTP_USER","$OVH_FTP_PASSWORD" "ftp://$OVH_FTP_HOST" -e "
+            set cmd:fail-exit true;
+            set net:max-retries 2;
+            set net:timeout 15;
             set ftp:passive-mode true;
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
