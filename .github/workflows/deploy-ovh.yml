@@ -1,0 +1,44 @@
+name: Publicar catalogo en OVHcloud (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+      OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
+      OVH_FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+      OVH_WEB_ROOT: ${{ vars.OVH_WEB_ROOT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirmar conexion OVH y carpeta raiz explicita
+        shell: bash
+        run: |
+          test -n "$OVH_FTP_HOST" || { echo "Falta OVH_FTP_HOST en Secrets"; exit 1; }
+          test -n "$OVH_FTP_USER" || { echo "Falta OVH_FTP_USER en Secrets"; exit 1; }
+          test -n "$OVH_FTP_PASSWORD" || { echo "Falta OVH_FTP_PASSWORD en Secrets"; exit 1; }
+          test -n "$OVH_WEB_ROOT" || { echo "Falta OVH_WEB_ROOT en Variables (carpeta raiz en Mis sitios)"; exit 1; }
+          test -f index.html && test -f games.js && test -f app.js
+      - name: Instalar cliente FTPS seguro
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Publicar solo archivos del catalogo, sin borrado remoto
+        shell: bash
+        run: |
+          lftp -u "$OVH_FTP_USER","$OVH_FTP_PASSWORD" "ftp://$OVH_FTP_HOST" -e "
+            set ftp:passive-mode true;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            mirror -R --no-perms --transfer-all --verbose \
+              --exclude-glob '.git*' --exclude-glob 'README.md' --exclude-glob 'CNAME' \
+              --exclude-glob '.github/**' . '$OVH_WEB_ROOT';
+            bye;
+          "
