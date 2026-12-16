@@ -52,12 +52,12 @@ const games = [
     "name": "Escapa del BoyBerry",
     "type": "studio",
     "tag": "ESTUDIO · RUNNER 3D · ARCADE · V2.0.1",
-    "image": "/media/boyberry-cover-square.svg",
+    "image": "/media/boyberry-cover-official.webp",
     "imageAlt": "Portada de Escapa del BoyBerry, runner arcade 3D",
     "platforms": "Navegador / Windows / Linux / Steam Deck / macOS",
     "description": "Runner 3D nocturno: escapa de Trakatra, cambia de carril, salta, deslízate, roba pruebas y consigue monedas. Seis poderes arcade y Ranked Infinito contra 19 rivales, con siete ligas.",
     "credit": "Rubén’S Team Games · Desarrollado en el repositorio colaborador r1b2d1n2-glitch/escapa-del-boyberry.",
-    "site": "/escapa-del-boyberry/",
+    "site": "https://r1b2d1n2-glitch.github.io/escapa-del-boyberry/",
     "repo": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry",
     "color": "#c8ff50",
     "features": [
@@ -90,8 +90,8 @@ const games = [
         "url": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry/releases/download/v2.0.1/escapa-del-boyberry-2.0.1-macos-arm64.zip"
       }
     ],
-    "banner": "/media/boyberry-cover-portrait.svg",
-    "cover": "/media/boyberry-cover-square.svg"
+    "banner": "/media/boyberry-cover-official.webp",
+    "cover": "/media/boyberry-cover-official.webp"
   },
   {
     "id": "new-basket-random-3ds",

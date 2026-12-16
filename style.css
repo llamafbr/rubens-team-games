@@ -305,3 +305,7 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
 .news-boyberry>span{color:#c6ff6a!important}
 @media(min-width:681px) and (max-width:1000px){.hero-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.hero-gallery{grid-template-columns:1fr}}
+
+/* Portada oficial de BoyBerry, sin cartel SVG ni recortes que oculten el título */
+.hero-panel-boyberry img{object-fit:cover;object-position:center center}
+.cover-boyberry img{object-fit:contain;object-position:center;background:#120a20}
