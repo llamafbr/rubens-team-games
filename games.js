@@ -3,16 +3,17 @@ const games = [
     "id": "elmore-despues-del-timbre",
     "name": "Elmore después del timbre",
     "type": "studio",
-    "tag": "ESTUDIO · TERROR · BETA ESCRITORIO 3.21.0 · NO ESCAPE",
+    "tag": "ESTUDIO · TERROR · BETA ESCRITORIO 3.22.2 · NO ESCAPE",
     "image": "/media/elmore-game-logo.webp",
     "imageAlt": "Logo de Elmore después del timbre",
     "platforms": "Navegador / Windows / Linux / Steam Deck / macOS",
-    "description": "DESPUÉS DEL TIMBRE 3.21.0 · Anuario vivo. Siete noches, trece cámaras, ocho animatrónicos y un misterio que empieza cuando firmas tu contrato de vigilante. Investiga a Julián Salcedo y el Proyecto MARGEN mediante siete casos, 27 pruebas ilustradas y 21 escenas de archivo conectadas con las decisiones. La trama da sentido a Gumball, Darwin, Anais, Nicole, Richard y Larry. Conserva los siete recuerdos CRT, seis finales, animaciones cinematográficas y partidas guardadas. Incluye transcripciones y admite locuciones originales autorizadas. Windows, Linux/Steam Deck, macOS y navegador.",
+    "description": "DESPUÉS DEL TIMBRE: escritorio 3.22.2 / navegador 3.22.1 · Anuario vivo con fotografías reparadas. Siete noches, trece cámaras, ocho animatrónicos y un misterio que empieza cuando firmas tu contrato de vigilante. Investiga a Julián Salcedo y el Proyecto MARGEN mediante siete casos, 27 pruebas ilustradas y 21 escenas de archivo conectadas con las decisiones. La trama da sentido a Gumball, Darwin, Anais, Nicole, Richard y Larry. Conserva los siete recuerdos CRT, seis finales, animaciones cinematográficas y partidas guardadas. Incluye transcripciones y admite locuciones originales autorizadas. Windows, Linux/Steam Deck, macOS y navegador.",
     "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
-    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.21.0-anuario",
+    "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.22.1-anuario-fotos-corregidas",
     "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
     "color": "#42236e",
     "features": [
+      "Beta 3.22.2: anuario reparado, capturas HD incluidas en Windows, Linux/Steam Deck, macOS y ZIP offline.",
       "Nuevo comienzo: contrato EV-07 firmado por el jugador y bienvenida narrada de Rosa.",
       "Nuevo archivo HD: cinco fotografías restauradas, inspección de documentos en la historia y tres locuciones naturales de Rosa creadas con HeyGen.",
       "Icono oficial corregido: portada DESPUÉS DEL TIMBRE en navegador, minijuegos y aplicaciones Windows, Linux y macOS.",
@@ -32,14 +33,14 @@ const games = [
       "Los siete minijuegos de las 06:00 incluyen música ambiental original de terror psicológico, adaptada a cada noche.",
       "Continúa el turno guardado y ajusta el audio, los subtítulos y los controles."
     ],
-    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.21.0-anuario#descargas",
+    "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/#descargas",
     "downloads": [
-      {"label":"Windows (.exe)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.21.0/Despues-del-Timbre-3.21.0-Windows-x64.exe"},
-      {"label":"Linux / Steam Deck (.AppImage)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.21.0/Despues-del-Timbre-3.21.0-Linux-x86_64.AppImage"},
-      {"label":"macOS (.dmg)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.21.0/Despues-del-Timbre-3.21.0-macOS-universal.dmg"},
-      {"label":"Jugar en navegador","url":"https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.21.0-anuario"},
-      {"label":"ZIP offline (HTML)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.21.0/Elmore-Beta-3.21.0-Juego-offline.zip"},
-      {"label":"ZIP web (para servidores)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.21.0/Elmore-Beta-3.21.0-Web.zip"}
+      {"label":"Windows (.exe)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-Windows-x64.exe"},
+      {"label":"Linux / Steam Deck (.AppImage)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-Linux-x86_64.AppImage"},
+      {"label":"macOS (.dmg)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg"},
+      {"label":"Jugar en navegador","url":"https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.22.1-anuario-fotos-corregidas"},
+      {"label":"ZIP offline (HTML)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Elmore-Beta-3.22.2-Juego-offline.zip"},
+      {"label":"ZIP web (para servidores)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Elmore-Beta-3.22.2-Web.zip"}
     ],
     "banner": "/media/elmore-catalog-cover.webp",
     "cover": "/media/elmore-catalog-cover.webp"
