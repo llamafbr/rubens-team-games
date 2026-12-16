@@ -9,6 +9,7 @@ on:
       - 'app.js'
       - 'style.css'
       - 'media/**'
+      - 'escapa-del-boyberry/**'
       - 'sitemap.xml'
       - 'google*.html'
       - 'openai-business-profile-*.html'

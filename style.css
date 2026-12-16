@@ -292,3 +292,16 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
 .platform-download{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #5e526e;border-radius:7px;background:#151525;color:#eee8eb;text-align:center;text-decoration:none;padding:10px 12px;font-size:.78rem;font-weight:750}
 .platform-download:hover,.platform-download:focus-visible{border-color:#e9a98e;background:#2c2232}
 @media (max-width:540px){.native-downloads,.platform-downloads{grid-template-columns:1fr}}
+
+/* Escapa del BoyBerry: quinta portada del estudio */
+.hero-gallery{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hero-panel-boyberry{background:#160827;box-shadow:inset 0 0 0 2px #c5ff4d}
+.hero-panel-boyberry span{z-index:2;border-color:#c5ff4d}
+.cover-boyberry{background:#160827}
+.cover-boyberry img{object-fit:cover}
+.boyberry-quick-links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding-top:12px}
+.boyberry-quick-links a{color:#c9ff80;font-weight:850;text-underline-offset:3px;text-decoration:underline;font-size:.92rem}
+.news-boyberry{border-color:#7e9f4f!important;background:radial-gradient(circle at 90% 10%,#315c2738,#15192d 70%)!important}
+.news-boyberry>span{color:#c6ff6a!important}
+@media(min-width:681px) and (max-width:1000px){.hero-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.hero-gallery{grid-template-columns:1fr}}

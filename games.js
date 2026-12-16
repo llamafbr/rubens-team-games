@@ -48,6 +48,52 @@ const games = [
     "cover": "/media/elmore-catalog-cover.webp"
   },
   {
+    "id": "escapa-del-boyberry",
+    "name": "Escapa del BoyBerry",
+    "type": "studio",
+    "tag": "ESTUDIO · RUNNER 3D · ARCADE · V2.0.1",
+    "image": "/media/boyberry-cover-square.svg",
+    "imageAlt": "Portada de Escapa del BoyBerry, runner arcade 3D",
+    "platforms": "Navegador / Windows / Linux / Steam Deck / macOS",
+    "description": "Runner 3D nocturno: escapa de Trakatra, cambia de carril, salta, deslízate, roba pruebas y consigue monedas. Seis poderes arcade y Ranked Infinito contra 19 rivales, con siete ligas.",
+    "credit": "Rubén’S Team Games · Desarrollado en el repositorio colaborador r1b2d1n2-glitch/escapa-del-boyberry.",
+    "site": "/escapa-del-boyberry/",
+    "repo": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry",
+    "color": "#c8ff50",
+    "features": [
+      "Corre en 3D por el club BoyBerry y huye de Trakatra.",
+      "Cambia de carril, salta y deslízate para esquivar obstáculos.",
+      "Recoge monedas, pruebas y seis poderes arcade.",
+      "Compite en Ranked Infinito con 19 rivales y siete ligas.",
+      "Entrenamiento, tienda de skins y partidas guardadas."
+    ],
+    "releases": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry/releases/tag/v2.0.1",
+    "downloads": [
+      {
+        "label": "Jugar en navegador",
+        "url": "https://r1b2d1n2-glitch.github.io/escapa-del-boyberry/jugar/"
+      },
+      {
+        "label": "Windows x64 (.exe)",
+        "url": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry/releases/download/v2.0.1/escapa-del-boyberry-2.0.1-windows-x64.exe"
+      },
+      {
+        "label": "Linux / Steam Deck x64 (.AppImage)",
+        "url": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry/releases/download/v2.0.1/escapa-del-boyberry-2.0.1-linux-x64.AppImage"
+      },
+      {
+        "label": "macOS Intel x64 (.zip)",
+        "url": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry/releases/download/v2.0.1/escapa-del-boyberry-2.0.1-macos-x64.zip"
+      },
+      {
+        "label": "macOS Apple Silicon ARM64 (.zip)",
+        "url": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry/releases/download/v2.0.1/escapa-del-boyberry-2.0.1-macos-arm64.zip"
+      }
+    ],
+    "banner": "/media/boyberry-cover-portrait.svg",
+    "cover": "/media/boyberry-cover-square.svg"
+  },
+  {
     "id": "new-basket-random-3ds",
     "name": "NEW BASKET RANDOM 3DS",
     "type": "studio",
