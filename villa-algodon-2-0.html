@@ -6294,26 +6294,26 @@ function villaWeatherMenu(){
 /* Villa Algodón 2.0 — sistema de plantas independientes compatible con diseños antiguos */
 function villaEnsureFloors(){
  if(!P.floors||!Array.isArray(P.floors)||P.floors.length===0){
-  P.floors=[{name:"Planta baja",list:P.list,wall:P.wall,floor:P.floor,n:P.n}];P.floorIndex=0;
+  P.floors=[{name:"Planta baja",list:P.list,wall:P.wall,floor:P.floor,n:P.n,structure:P.structure||null}];P.floorIndex=0;
  }else{
   P.floorIndex=Math.max(0,Math.min(P.floors.length-1,Number(P.floorIndex)||0));
-  let f=P.floors[P.floorIndex];P.list=f.list;P.wall=f.wall;P.floor=f.floor;P.n=f.n;
+  let f=P.floors[P.floorIndex];P.list=f.list;P.wall=f.wall;P.floor=f.floor;P.n=f.n;P.structure=f.structure||null;
  }
 }
 function villaSyncFloor(){
  if(!P||!P.floors||!P.floors[P.floorIndex])return;
  const f=P.floors[P.floorIndex];
- f.list=P.list;f.wall=P.wall;f.floor=P.floor;f.n=P.n;
+ f.list=P.list;f.wall=P.wall;f.floor=P.floor;f.n=P.n;f.structure=P.structure||null;
 }
 function villaOpenFloor(idx){
  villaSyncFloor();Yt();let f=P.floors[idx];if(!f)return;
- P.floorIndex=idx;P.list=f.list;P.wall=f.wall;P.floor=f.floor;P.n=f.n;Y=[];ne=[];xe=-1;
+ P.floorIndex=idx;P.list=f.list;P.wall=f.wall;P.floor=f.floor;P.n=f.n;P.structure=f.structure||null;Y=[];ne=[];xe=-1;
  A();te();v();gt(!1);M("Ahora estás en "+f.name);
 }
 function villaFloorMenu(){
  villaEnsureFloors();const content='<p>Diseña hasta cuatro plantas independientes. Cada planta conserva su propia distribución, paredes, suelo y muebles.</p>'+
  P.floors.map((fl,i)=>f(Ga,fl.name+' · '+fl.list.length+' objetos'+(i===P.floorIndex?' ✓':''),()=>villaOpenFloor(i),"wide "+(i===P.floorIndex?'active':''))).join('')+
- (P.floors.length<4?f(Ic,"Construir una planta nueva",()=>{villaSyncFloor();let i=P.floors.length;P.floors.push({name:i===1?"Primera planta":i===2?"Segunda planta":"Buhardilla",list:[],wall:"#ffe8f0",floor:"#e8cdb5",n:P.n});villaOpenFloor(i)},"wide hot"):"<p>Has construido las cuatro plantas disponibles.</p>");
+ (P.floors.length<4?f(Ic,"Construir una planta nueva",()=>{villaSyncFloor();let i=P.floors.length;P.floors.push({name:i===1?"Primera planta":i===2?"Segunda planta":"Buhardilla",list:[],wall:"#ffe8f0",floor:"#e8cdb5",n:P.n,structure:null});villaOpenFloor(i)},"wide hot"):"<p>Has construido las cuatro plantas disponibles.</p>");
  w("Mi casa · Plantas",content);
 }
 
@@ -6350,7 +6350,7 @@ function villaZoneSync(){
  if(!P.zones||typeof P.zones!=="object")P.zones={};
  if(!P.zone)P.zone="Casa principal";
  villaSyncFloor();
- P.zones[P.zone]={floors:P.floors,floorIndex:P.floorIndex,n:P.n,wall:P.wall,floor:P.floor,list:P.list,day:P.day,weather:P.weather,season:P.season};
+ P.zones[P.zone]={floors:P.floors,floorIndex:P.floorIndex,n:P.n,wall:P.wall,floor:P.floor,list:P.list,day:P.day,weather:P.weather,season:P.season,structure:P.structure};
 }
 function villaChangeZone(name){
  if(!villaVillage.some(p=>p[0]===name))return;
@@ -6359,9 +6359,9 @@ function villaChangeZone(name){
  P.zone=name;
  if(target){
   P.floors=target.floors;P.floorIndex=target.floorIndex;P.n=target.n;P.wall=target.wall;P.floor=target.floor;P.list=target.list;P.day=target.day;
-  P.weather=target.weather;P.season=target.season;
+  P.weather=target.weather;P.season=target.season;P.structure=target.structure||null;
  }else{
-  P.list=[];P.n=4;P.wall=base[1];P.floor=base[2];P.day=3;P.weather="Soleado";P.season="Primavera";P.floors=null;P.floorIndex=0;
+  P.list=[];P.n=4;P.wall=base[1];P.floor=base[2];P.day=3;P.weather="Soleado";P.season="Primavera";P.floors=null;P.floorIndex=0;P.structure=null;
  }
  villaEnsureFloors();villaEnsureUids(P.list);Y=[];ne=[];xe=-1;A();te();v();gt();M("Visitando "+name);
 }
