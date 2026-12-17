@@ -6244,7 +6244,7 @@ function villaFallbackStudio(){
  document.head.append(style);
  root.innerHTML='<header><button id="lite-back">← Volver</button><b>VILLA ALGODÓN · MODO CREATIVO 2D</b><label>Casa <select id="lite-slot">'+
  Array.from({length:6},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></label>'+
- '<label>Planta <select id="lite-floor"><option value="0">Planta baja</option><option value="1">Primera planta</option><option value="2">Segunda planta</option><option value="3">Buhardilla</option></select></label><button id="lite-town">Pueblo (25 lugares)</button><button id="lite-contracts">Encargos</button><button id="lite-climate">Hora y clima</button>'+
+ '<label>Planta <select id="lite-floor"><option value="0">Planta baja</option><option value="1">Primera planta</option><option value="2">Segunda planta</option><option value="3">Buhardilla</option></select></label><button id="lite-town">Pueblo (25 lugares)</button><button id="lite-contracts">Encargos</button><button id="lite-story">Diario (8 capítulos)</button><button id="lite-climate">Hora y clima</button>'+
  '<span id="lite-location" style="font-size:12px;font-weight:bold">Casa principal</span><button id="lite-save">Guardar</button><button id="lite-undo">Deshacer</button><button id="lite-redo">Rehacer</button><button id="lite-export">Exportar JSON</button><button id="lite-import">Importar copia</button><input id="lite-import-file" type="file" accept=".json,application/json" hidden></header>'+
  '<main><div class="scene"><canvas id="lite-canvas" aria-label="Habitación isométrica" tabindex="0"></canvas>'+
  '<div class="hint" id="lite-hint">Editor alternativo sin WebGL 2. Elige un mueble y toca el suelo.</div></div>'+
@@ -6416,6 +6416,37 @@ function villaFallbackStudio(){
    let box=dlg.querySelector("#lite-places");
    villaVillage.forEach(([name,color,ground,description])=>{let b=document.createElement("button");b.type="button";b.style.cssText="text-align:left;white-space:normal;min-height:75px;border-left:7px solid "+color;b.innerHTML='<b>'+name+'</b><br><small>'+description+'</small>';
    b.onclick=()=>{save();zoneName=name;floorLevel=0;el("lite-floor").value="0";load();dlg.close();notice("Visitando "+name)};box.append(b)});
+ };
+
+ el("lite-story").onclick=()=>{
+   let key="dhd2-lite-chapters-"+slot,completed=[];
+   try{completed=JSON.parse(localStorage.getItem(key)||"[]")}catch{}
+   if(!Array.isArray(completed))completed=[];
+   let dlg=liteDialog("Diario de Villa Algodón",
+     '<p>Ocho capítulos originales: viaja, decora y descubre los recuerdos de la villa. Cada capítulo se desbloquea al completar el anterior.</p><div id="lite-chapter-list"></div>');
+   let list=dlg.querySelector("#lite-chapter-list");
+   function render(){
+     list.replaceChildren();
+     villaChapters.forEach((chapter,i)=>{
+       let done=completed.includes(i),available=i===0||completed.includes(i-1);
+       let box=document.createElement("section");box.style.cssText="padding:12px;border-bottom:1px solid #ebcbd6";
+       let h=document.createElement("b");h.textContent=(done?"✓ ":available?"✦ ":"🔒 ")+(i+1)+". "+chapter.name;
+       let p=document.createElement("p");p.style.margin="5px 0";p.textContent=done?chapter.ending:available?chapter.intro:"Completa el capítulo anterior para desbloquearlo.";
+       let status=document.createElement("small");
+       let used=zoneName===chapter.place?room.list.filter(x=>ot[x.id]?.room===chapter.room).length:0;
+       status.textContent=chapter.place+" · "+used+"/"+chapter.need+" objetos de "+chapter.room;
+       let b=document.createElement("button");b.type="button";b.style.marginTop="8px";
+       b.textContent=done?"Capítulo completado":available?"Comprobar capítulo":"Bloqueado";b.disabled=!available||done;
+       b.onclick=()=>{
+         if(zoneName!==chapter.place){notice("Ve a "+chapter.place+" para continuar");dlg.close();el("lite-town").click();return}
+         if(used<chapter.need){notice("Faltan "+(chapter.need-used)+" muebles de "+chapter.room);return}
+         completed.push(i);localStorage.setItem(key,JSON.stringify(completed));room.coins=(room.coins||0)+125;
+         save();notice("Capítulo superado: "+chapter.name+" · +125 botones");render();
+       };
+       box.append(h,p,status,document.createElement("div"),b);list.append(box);
+     });
+   }
+   render();
  };
  el("lite-climate").onclick=()=>{
    let seasons=["Primavera","Verano","Otoño","Invierno"],climates=["Soleado","Lluvia suave","Tormenta","Nieve","Niebla","Atardecer rosado","Noche estrellada"];
