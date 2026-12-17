@@ -5792,7 +5792,7 @@ function villaFallbackStudio(){
  el("lite-room").onchange=el("lite-collection").onchange=()=>{limit=60;show()};
  el("lite-search").oninput=()=>{limit=60;show()};el("lite-more").onclick=()=>{limit+=60;show()};
  el("lite-slot").onchange=e=>{save();slot=+e.target.value;load()};
- el("lite-back").onclick=()=>{save();root.remove();style.remove();Qn.hidden=false;$i()};
+ el("lite-back").onclick=()=>{save();window.removeEventListener("resize",draw);root.remove();style.remove();Qn.hidden=false;$i()};
  el("lite-save").onclick=()=>{save();notice("Diseño 2D guardado.")};
  el("lite-undo").onclick=()=>{if(!hist.length)return;redo.push(copy());room=hist.pop();selected=-1;draw();save()};
  el("lite-redo").onclick=()=>{if(!redo.length)return;hist.push(copy());room=redo.pop();selected=-1;draw();save()};
@@ -5808,10 +5808,10 @@ function villaFallbackStudio(){
    if(!valid(o))return notice("Este lugar está ocupado. Prueba otro.");
    checkpoint();room.list.push(o);selected=room.list.length-1;pending=null;show();draw();save();notice("Mueble colocado.");return}
   let idx=room.list.map((o,i)=>({i,dist:Math.hypot(o.x-x,o.z-z)})).sort((a,b)=>a.dist-b.dist)[0];
-  selected=idx&&idx.dist<1?idx.i:-1;drag=selected>=0;if(drag){px=room.list[selected].x;pz=room.list[selected].z;el("lite-color").value=rgb(room.list[selected].c);canvas.setPointerCapture?.(e.pointerId)}draw();
+  selected=idx&&idx.dist<1?idx.i:-1;drag=selected>=0;if(drag){checkpoint();px=room.list[selected].x;pz=room.list[selected].z;el("lite-color").value=rgb(room.list[selected].c);canvas.setPointerCapture?.(e.pointerId)}draw();
  });
  canvas.addEventListener("pointermove",e=>{if(!drag||selected<0)return;let b=canvas.getBoundingClientRect(),at=toWorld(e.clientX-b.left,e.clientY-b.top);room.list[selected].x=Math.max(-room.n+.5,Math.min(room.n-.5,Math.round(at[0]*2)/2));room.list[selected].z=Math.max(-room.n+.5,Math.min(room.n-.5,Math.round(at[1]*2)/2));draw()});
- canvas.addEventListener("pointerup",()=>{if(!drag)return;drag=false;if(!valid(room.list[selected],selected)){room.list[selected].x=px;room.list[selected].z=pz;notice("Posición inválida.")}else checkpoint();draw();save()});
+ canvas.addEventListener("pointerup",()=>{if(!drag)return;drag=false;if(!valid(room.list[selected],selected)){room.list[selected].x=px;room.list[selected].z=pz;notice("Posición inválida.")}else{}draw();save()});
  window.addEventListener("resize",draw,{passive:true});
  load();
 }
