@@ -13,6 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=boyberry-2-0-1">
 <link rel="stylesheet" href="/elmore-characters.css?v=early-access-2026-12">
+<style>
+@media(min-width:1001px){.hero-gallery{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:681px) and (max-width:1000px){.hero-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#game-villa-algodon .cover {background:linear-gradient(#8fc7ff,#fff0cf 65%,#faaaad)}
+#game-villa-algodon .cover img {object-fit:contain}
+</style>
 </head>
 <body>
 <a class="skip" href="#games">Saltar al catálogo</a>
@@ -54,6 +60,10 @@
   <a class="hero-panel hero-panel-elmore" href="#game-elmore-despues-del-timbre" data-hero-game aria-label="Ver juego: Elmore después del timbre">
     <img src="/media/elmore-catalog-cover.webp" alt="" width="1086" height="1448" decoding="async">
     <span>Ver juego</span>
+  </a>
+  <a class="hero-panel" href="/villa-algodon.html" aria-label="Jugar a Villa Algodón">
+    <img src="/villa-algodon-portada.webp" width="1122" height="1402" alt="Villa Algodón" decoding="async">
+    <span>Jugar gratis</span>
   </a>
   <a class="hero-panel hero-panel-boyberry" href="https://r1b2d1n2-glitch.github.io/escapa-del-boyberry/" aria-label="Ver web oficial: Escapa del BoyBerry"><img src="/media/boyberry-cover-official.webp" alt="" width="800" height="1000" decoding="async"><span>Ver juego</span></a>
   <a class="hero-panel" href="#game-pokesurvivor" data-hero-game aria-label="Ver juego: PokéSurvivor Port">
@@ -137,7 +147,7 @@
 <article id="game-villa-algodon" class="game" data-type="studio">
   <a class="cover-button" href="/villa-algodon.html" aria-label="Jugar a Villa Algodón">
     <div class="cover" style="--game-color:#f28db1">
-      <img src="/portada-villa.svg" alt="Villa Algodón" width="1000" height="1000" loading="lazy">
+      <img src="/villa-algodon-portada.webp" alt="Villa Algodón" width="1122" height="1402" loading="lazy">
       <span class="fallback" hidden>Villa Algodón</span>
     </div>
   </a>
