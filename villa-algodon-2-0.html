@@ -5621,8 +5621,131 @@ function villaMake(id,c,on=false){
  if(k===7||k===10){for(let x of[-.4,-.2,0,.2,.4])bx(cream,x,hh,.43,.055,.29,.085)}
  if(k===8){for(let z of[-.35,0,.35])sp(pink,.6,hh+.14,z,.14,.21,.12)}
  if(j===9&&f!==1)ribbon(.5,Math.min(hh,1.3),.4,.11);
- return villaSculpture(r,d,c);
+ return villaArtFinish(villaSculpture(r,d,c),d,c,on);
 }
+
+/* ART PASS: tejidos, madera, cerámica y acabados diferenciados, con mapas reutilizados.
+   No usa servicios externos; la versión HTML continúa siendo autónoma. */
+var villaArtTextures=new Map(),villaArtMaterials=new Map();
+function villaArtTexture(kind){
+ if(villaArtTextures.has(kind))return villaArtTextures.get(kind);
+ let c=document.createElement("canvas");c.width=c.height=128;
+ let g=c.getContext("2d");g.fillStyle=kind==="wood"?"#fff1dd":kind==="fabric"?"#fff7f9":kind==="tile"?"#f7ffff":"#fffaf5";
+ g.fillRect(0,0,128,128);
+ if(kind==="wood"){
+  for(let i=0;i<42;i++){let x=(i*41+13)%128;
+   g.strokeStyle=i%3?"#b78d5840":"#ffffff75";g.lineWidth=.5+(i%4)*.23;
+   g.beginPath();g.moveTo(x,0);
+   for(let y=0;y<=128;y+=8)g.lineTo(x+Math.sin(y*.055+i*.83)*2.1,y);
+   g.stroke();
+  }
+ }else if(kind==="fabric"){
+  for(let x=2;x<128;x+=7)for(let y=2;y<128;y+=7){
+   g.strokeStyle=(x+y)%3?"#cf8ea323":"#ffffffb0";
+   g.lineWidth=.8;g.beginPath();g.moveTo(x-1,y);g.lineTo(x+2,y+2);g.stroke();
+  }
+ }else if(kind==="tile"){
+  g.strokeStyle="#b4c6d140";g.lineWidth=1.5;
+  for(let i=0;i<=128;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,128);g.moveTo(0,i);g.lineTo(128,i);g.stroke()}
+  for(let i=0;i<11;i++){let x=(i*37)%120,y=(i*59)%124;
+   g.strokeStyle="#a5b9c527";g.lineWidth=.9;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+2,y+8,x-7,y+16,x+11,y+24);g.stroke()}
+ }else{
+  for(let i=0;i<26;i++){let x=(i*39+17)%128,y=(i*67+11)%128;
+   g.fillStyle="#ffffff55";g.beginPath();g.arc(x,y,1+(i%3)*.65,0,Math.PI*2);g.fill()}
+ }
+ let t=new Ma(c);t.needsUpdate=true;t.anisotropy=2;
+ if("colorSpace" in t)t.colorSpace="srgb";
+ villaArtTextures.set(kind,t);return t;
+}
+function villaArtFinish(root,d,c,on){
+ if(!root||!d||d.fam===undefined)return root;
+ const fam=d.fam,sub=d.sub,style=d.mod||0;
+ const cream=16775399,pink=16745727,metal=15039802,wood=13278093,white=16777202,leaf=6588508,glass=14084094;
+ const soft=(x,y,z,rx,ry,rz,col=cream)=>St(root,col,x,y,z,rx,ry,rz);
+ const seam=(x,y,z,w,h,dep,col=cream)=>vi(root,col,x,y,z,w,h,dep,.008);
+ // El acabado responde al material real: vidrio translúcido, metal satinado y fibras.
+ root.traverse(mesh=>{
+  if(!mesh.isMesh||!mesh.material||!mesh.material.color)return;
+  let m=mesh.material,col=m.color.getHex(),finish="";
+  if(col===wood)finish="wood";
+  else if(col===glass)finish="glass";
+  else if(col===metal)finish="metal";
+  else if(col===leaf)finish="leaf";
+  else if(col===white&&(fam===2||fam===3||fam===14))finish="tile";
+  else if(col===c&&[0,1,4,5,6,7,12,16].includes(fam))finish="fabric";
+  else if(col===cream&&[0,1,5,12,13].includes(fam))finish="fabric";
+  if(!finish)return;
+  const key=m.uuid+"|"+finish;
+  let material=villaArtMaterials.get(key);
+  if(!material){
+   material=m.clone();
+   if(finish==="wood"||finish==="fabric"||finish==="tile")material.map=villaArtTexture(finish);
+   if("roughness" in material)material.roughness=finish==="glass"?.11:finish==="metal"?.31:finish==="fabric"?.94:.72;
+   if("metalness" in material)material.metalness=finish==="metal"?.67:finish==="glass"?.07:0;
+   if(finish==="glass"){material.transparent=true;material.opacity=.34;material.depthWrite=false}
+   if(finish==="leaf")material.side=2;
+   material.needsUpdate=true;villaArtMaterials.set(key,material);
+  }
+  mesh.material=material;
+ });
+ // Bordados de tela, costuras, tiradores y relieves diseñados por familias.
+ // Se colocan después de medir el perfil: forman parte de la geometría y colisión final.
+ if(fam===0&&sub<=4){ // camas: juego de ropa y pliegues de edredón
+  for(let i=0;i<5;i++){let x=-.82+i*.41;
+   seam(x,.956,.31,.019,.016,1.26,i%2?white:pink)}
+  for(let x of[-.53,.53]){soft(x,1.045,-.69,.32,.115,.22,white);soft(x,1.103,-.78,.17,.066,.12,cream)}
+  if(sub===2||sub===3)for(let x of[-.75,.75])soft(x,1.37,-1.05,.17,.24,.1,pink);
+ }
+ if(fam===1&&sub<=5){ // salones: cojines acolchados y manta con flecos
+  for(let x of[-.56,.56]){soft(x,1.03,-.08,.29,.26,.17,cream);seam(x,1.03,.095,.2,.018,.02,pink)}
+  if(sub%2===0){seam(.32,1.12,-.14,.62,.045,.58,pink);
+    for(let i=0;i<6;i++)seam(.04+i*.115,1.04,.16,.012,.08,.019,cream)}
+ }
+ if(fam===2){ // cocinas: uniones y tiradores visibles
+  for(let x of[-.47,0,.47]){seam(x,.58,.52,.22,.025,.042,metal);soft(x,.58,.56,.035,.038,.03,white)}
+  if(sub===5||sub===6){seam(0,1.08,-.05,.94,.06,.65,white);soft(.19,1.16,.06,.05,.08,.05,metal)}
+ }
+ if(fam===3){ // baños: juntas finas de cerámica
+  for(let i=0;i<3;i++){seam(-.45+i*.45,.45,.48,.012,.67,.015,white)}
+  for(let y of[.23,.52,.81])seam(0,y,.49,1.31,.012,.015,white);
+ }
+ if(fam===4||fam===7){ // cómodas, aparadores y oficinas
+  for(let i=0;i<3;i++)soft(-.4+i*.4,.66,.54,.055,.028,.026,metal);
+ }
+ if(fam===8||fam===9){ // jardines y plantas con flores de diferente altura
+  for(let i=0;i<3+sub%3;i++){
+   let x=Math.sin(i*2.39+style)*.48,z=Math.cos(i*1.7+style)*.3;
+   soft(x,1.37+(i%3)*.17,z,.075,.19,.09,leaf);
+   if(i%2===0)Er(root,x,1.53+(i%3)*.18,z,.09,pink);
+  }
+ }
+ if(fam===10){ // difusor y resplandor de lámparas
+  soft(0,1.56,.08,.18,.065,.17,on?16777090:white);
+  for(let i=0;i<4;i++){let a=i*Math.PI/2;soft(Math.cos(a)*.38,1.37,Math.sin(a)*.38,.06,.065,.07,cream)}
+ }
+ if(fam===11){ // marcos, ribetes y detalle de relieve
+  for(let x of[-.63,.63])seam(x,.98,.17,.035,1.18,.032,metal);
+  for(let y of[.43,1.53])seam(0,y,.17,1.32,.031,.03,wood);
+ }
+ if(fam===12){ // peluches: mechones y bordados
+  for(let i=0;i<7;i++){let x=(i-3)*.13;soft(x,1.32+.042*Math.cos(i),.31,.037,.052,.04,cream)}
+  soft(0,1.11,.47,.045,.025,.021,pink);
+ }
+ if(fam===13){ // repostería: virutas de glaseado
+  for(let i=0;i<7;i++){let a=i*6.283/7;soft(Math.cos(a)*.25,.78+(i%3)*.045,Math.sin(a)*.24,.037,.041,.045,i%2?pink:white)}
+ }
+ if(fam===14){ // electrodomésticos: pilotos y panel táctil
+  for(let i=0;i<3;i++)soft(-.25+i*.25,1.15,.59,.041,.038,.022,on?16777046:metal);
+ }
+ if(fam===15){ // accesorios: etiquetas y cierres
+  seam(0,.52,.62,.34,.12,.02,white);soft(.29,.54,.65,.045,.04,.027,metal);
+ }
+ if(fam===16){ // cintas de tela y detalles estacionales
+  for(let x of[-.32,.32])soft(x,.93,.49,.11,.08,.056,pink);
+ }
+ return root;
+}
+
 function villaPattern(root,pat,id){
  if(!pat)return;
  let d=ot[id],sz=d.size||[1,1,1],y=d.kind==="rug"?.1:d.kind==="small"?.8:d.kind==="wall"?1.08:Math.min(1.6,sz[2]+.03);
