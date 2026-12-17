@@ -5721,14 +5721,14 @@ function villaFallbackStudio(){
  "#villa-lite canvas{width:100%;height:100%;display:block;touch-action:none}#villa-lite aside{display:flex;flex-direction:column;background:#fff7f9;min-height:0;border-left:1px solid #ecd2df}"+
  "#villa-lite .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}#villa-lite .filters input{grid-column:span 2}"+
  "#villa-lite .list{overflow:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:7px;padding:7px}#villa-lite .list button{min-height:65px;font-size:12px}"+
- "#villa-lite .list button.active{background:#ffdfec;border:2px solid #dc7ba5}#villa-lite footer{display:flex;gap:7px;align-items:center;padding:8px;background:#fffaf0;flex-wrap:wrap}"+
+ "#villa-lite .list button.active{background:#ffdfec;border:2px solid #dc7ba5}#villa-lite header{max-height:30vh;overflow-y:auto;flex-shrink:0}#villa-lite footer{display:flex;gap:7px;align-items:center;padding:8px;background:#fffaf0;flex-wrap:wrap;flex-shrink:0}"+
  "#villa-lite .hint{position:absolute;bottom:13px;left:15px;right:15px;background:#fff9f4d9;border-radius:14px;padding:9px;text-align:center;pointer-events:none}"+
  "@media(max-width:750px){#villa-lite main{grid-template-columns:1fr}#villa-lite aside{height:39%;border-top:1px solid #e9afc5}#villa-lite header b{font-size:15px}#villa-lite .list{grid-template-columns:repeat(3,1fr)}}";
  document.head.append(style);
  root.innerHTML='<header><button id="lite-back">← Volver</button><b>VILLA ALGODÓN · MODO CREATIVO 2D</b><label>Casa <select id="lite-slot">'+
  Array.from({length:6},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></label>'+
  '<label>Planta <select id="lite-floor"><option value="0">Planta baja</option><option value="1">Primera planta</option><option value="2">Segunda planta</option><option value="3">Buhardilla</option></select></label><button id="lite-town">Pueblo (25 lugares)</button><button id="lite-contracts">Encargos</button><button id="lite-climate">Hora y clima</button>'+
- '<button id="lite-save">Guardar</button><button id="lite-undo">Deshacer</button><button id="lite-redo">Rehacer</button><button id="lite-export">Exportar JSON</button></header>'+
+ '<span id="lite-location" style="font-size:12px;font-weight:bold">Casa principal</span><button id="lite-save">Guardar</button><button id="lite-undo">Deshacer</button><button id="lite-redo">Rehacer</button><button id="lite-export">Exportar JSON</button></header>'+
  '<main><div class="scene"><canvas id="lite-canvas" aria-label="Habitación isométrica" tabindex="0"></canvas>'+
  '<div class="hint" id="lite-hint">Editor alternativo sin WebGL 2. Elige un mueble y toca el suelo.</div></div>'+
  '<aside><div class="filters"><input id="lite-search" placeholder="Buscar muebles" type="search">'+
@@ -5754,8 +5754,14 @@ function villaFallbackStudio(){
   let rect=canvas.getBoundingClientRect();if(rect.width<1)return;
   let ratio=Math.min(1.35,devicePixelRatio||1);canvas.width=rect.width*ratio;canvas.height=rect.height*ratio;
   ctx.setTransform(ratio,0,0,ratio,0,0);
-  let W=rect.width,H=rect.height;CX=W*.5;CY=H*.44;S=Math.min(W/(room.n*3.4),56);T=S*.5;
-  let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#ffdae8");bg.addColorStop(.5,"#fce5de");bg.addColorStop(1,"#e3e3f7");
+  let W=rect.width,H=rect.height;CX=W*.5;CY=H*.44;S=Math.min(W/(room.n*3.4),H/(room.n*2.35),56);T=S*.5;
+  let hour=room.day??3,weather=room.weather||"Soleado",season=room.season||"Primavera";
+  let sky=hour===0||hour===6?["#29334e","#705579","#9c8bb4"]:hour===1||hour===5?["#e6abc0","#f5d6b3","#e6b1bc"]:["#ffdae8","#fce5de","#e3e3f7"];
+  if(weather==="Tormenta"||weather==="Niebla")sky=["#9faabf","#c4c6d3","#d9d4db"];
+  if(weather==="Noche estrellada")sky=["#26385b","#4d5c87","#9c8bb4"];
+  if(weather==="Atardecer rosado")sky=["#ee9cb4","#ffd4bc","#dfb5d3"];
+  if(season==="Invierno"&&weather!=="Noche estrellada")sky=["#d9e8f4","#eaf2fa","#dce4ef"];
+  let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,sky[0]);bg.addColorStop(.5,sky[1]);bg.addColorStop(1,sky[2]);
   ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
   let n=room.n,p=[toScreen(-n,-n),toScreen(n,-n),toScreen(n,n),toScreen(-n,n)];
   ctx.fillStyle=room.floor;ctx.beginPath();ctx.moveTo(...p[0]);p.slice(1).forEach(pt=>ctx.lineTo(...pt));ctx.closePath();ctx.fill();
@@ -5775,8 +5781,15 @@ function villaFallbackStudio(){
     ctx.fillStyle="#fffaf9";ctx.fillText(icons[family]||"🏡",top[0],top[1]);
     if(i===selected){ctx.strokeStyle="#c84b86";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(top[0],top[1]+8,w*S*.83,d*T*1.15,0,0,Math.PI*2);ctx.stroke()}
   });
-  ctx.fillStyle="#fff8f2de";ctx.fillRect(12,13,Math.min(W-24,180),27);ctx.fillStyle="#99556d";ctx.font="bold 12px Arial";ctx.textAlign="left";
-  ctx.fillText(room.list.length+" muebles · "+room.n*2+"×"+room.n*2,22,32);
+  if(["Lluvia suave","Tormenta","Nieve"].includes(weather)){
+   ctx.save();ctx.globalAlpha=.35;ctx.strokeStyle=weather==="Nieve"?"#ffffff":"#7295b9";
+   ctx.lineWidth=weather==="Nieve"?3:1;
+   for(let j=0;j<52;j++){let sx=(j*97+53)%W,sy=(j*139+29)%H;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(weather==="Nieve"?2:-7),sy+(weather==="Nieve"?2:13));ctx.stroke()}
+   ctx.restore();
+  }
+  ctx.fillStyle="#fff8f2de";ctx.fillRect(12,13,Math.min(W-24,215),42);ctx.fillStyle="#99556d";ctx.font="bold 12px Arial";ctx.textAlign="left";
+  ctx.fillText(room.list.length+" muebles · "+room.n*2+"×"+room.n*2,22,29);
+  ctx.font="11px Arial";ctx.fillText(weather+" · "+season,22,44);
  }
  const liteKey=()=>floorLevel===0&&zoneName==="Casa principal"?"dhd2-lite-free"+slot:"dhd2-lite-free"+slot+"-"+floorLevel+"-"+villaVillage.findIndex(z=>z[0]===zoneName);
  function liteNewRoom(){
@@ -5789,7 +5802,8 @@ function villaFallbackStudio(){
      let data=JSON.parse(localStorage.getItem(liteKey()));
      room=data&&Array.isArray(data.list)&&data.n>=3&&data.n<=8?data:liteNewRoom();
    }catch{room=liteNewRoom()}
-   selected=-1;pending=null;hist=[];redo=[];el("lite-floor").value=String(floorLevel);show();draw();
+   selected=-1;pending=null;hist=[];redo=[];el("lite-floor").value=String(floorLevel);
+   el("lite-location").textContent=zoneName+" · Planta "+(floorLevel+1);show();draw();
  }
  function valid(obj,index=-1){return Math.abs(obj.x)<room.n-.25&&Math.abs(obj.z)<room.n-.25&&!room.list.some((p,i)=>i!==index&&ot[obj.id].kind!=="rug"&&ot[p.id].kind!=="rug"&&Math.abs(p.x-obj.x)<.8&&Math.abs(p.z-obj.z)<.7)}
  function show(){
@@ -5854,7 +5868,17 @@ function villaFallbackStudio(){
  el("lite-duplicate").onclick=()=>{if(selected<0)return;let o={...room.list[selected],x:room.list[selected].x+1,z:room.list[selected].z+1};if(!valid(o))return notice("No hay sitio");checkpoint();room.list.push(o);selected=room.list.length-1;draw();save()};
  el("lite-delete").onclick=()=>{if(selected<0)return;checkpoint();room.list.splice(selected,1);selected=-1;draw();save()};
  el("lite-color").oninput=e=>{if(selected<0)return;room.list[selected].c=parseInt(e.target.value.slice(1),16);draw();save()};
- el("lite-export").onclick=()=>{let a=document.createElement("a");a.download="Villa-Algodon-diseno-2d-"+slot+".json";a.href=URL.createObjectURL(new Blob([JSON.stringify(room,null,2)],{type:"application/json"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ el("lite-export").onclick=()=>{
+   save();
+   let spaces={};
+   for(let i=0;i<localStorage.length;i++){let key=localStorage.key(i);
+     if(key&&key.startsWith("dhd2-lite-free"+slot))spaces[key]=localStorage.getItem(key)}
+   let data={format:"VillaAlgodon2D",version:2,slot,location:zoneName,floor:floorLevel,rooms:spaces};
+   let a=document.createElement("a");a.download="Villa-Algodon-casas-2d-"+slot+".json";
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   notice("Copia exportada: todas las plantas y ubicaciones de la casa "+slot);
+ };
  el("lite-photo").onclick=()=>{draw();let a=document.createElement("a");a.download="Villa-Algodon-decoracion-2d.png";a.href=canvas.toDataURL("image/png");a.click()};
  canvas.addEventListener("pointerdown",e=>{
   let b=canvas.getBoundingClientRect(),at=toWorld(e.clientX-b.left,e.clientY-b.top),x=Math.round(at[0]*2)/2,z=Math.round(at[1]*2)/2;
