@@ -5884,7 +5884,7 @@ function villaFallbackStudio(){
      if(!entries.length||entries.length>105)throw Error("Copia vacía o con demasiadas habitaciones");
      let prefix="dhd2-lite-free"+slot;
      for(let [key,raw] of entries){
-       if(!key.startsWith(prefix)||!/^dhd2-lite-free[1-6](?:-[0-3]-\\d{1,2})?$/.test(key))throw Error("Ranura incompatible");
+       if(!key.startsWith(prefix)||!/^dhd2-lite-free[1-6](?:-[0-3]-\d{1,2})?$/.test(key))throw Error("Ranura incompatible");
        let val=typeof raw==="string"?JSON.parse(raw):raw;
        if(val?.v!==1||!Array.isArray(val.list)||val.list.length>800||!Number.isInteger(val.n)||val.n<3||val.n>8||
           !val.list.every(o=>o&&Number.isInteger(o.id)&&o.id>=0&&o.id<ot.length&&
