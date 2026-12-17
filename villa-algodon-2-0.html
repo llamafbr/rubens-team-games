@@ -5725,8 +5725,9 @@ function villaFallbackStudio(){
  "#villa-lite .hint{position:absolute;bottom:13px;left:15px;right:15px;background:#fff9f4d9;border-radius:14px;padding:9px;text-align:center;pointer-events:none}"+
  "@media(max-width:750px){#villa-lite main{grid-template-columns:1fr}#villa-lite aside{height:39%;border-top:1px solid #e9afc5}#villa-lite header b{font-size:15px}#villa-lite .list{grid-template-columns:repeat(3,1fr)}}";
  document.head.append(style);
- root.innerHTML='<header><button id="lite-back">← Volver</button><b>VILLA ALGODÓN · DECORACIÓN 2D</b><label>Casa <select id="lite-slot">'+
+ root.innerHTML='<header><button id="lite-back">← Volver</button><b>VILLA ALGODÓN · MODO CREATIVO 2D</b><label>Casa <select id="lite-slot">'+
  Array.from({length:6},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></label>'+
+ '<label>Planta <select id="lite-floor"><option value="0">Planta baja</option><option value="1">Primera planta</option><option value="2">Segunda planta</option><option value="3">Buhardilla</option></select></label><button id="lite-town">Pueblo (25 lugares)</button><button id="lite-contracts">Encargos</button><button id="lite-climate">Hora y clima</button>'+
  '<button id="lite-save">Guardar</button><button id="lite-undo">Deshacer</button><button id="lite-redo">Rehacer</button><button id="lite-export">Exportar JSON</button></header>'+
  '<main><div class="scene"><canvas id="lite-canvas" aria-label="Habitación isométrica" tabindex="0"></canvas>'+
  '<div class="hint" id="lite-hint">Editor alternativo sin WebGL 2. Elige un mueble y toca el suelo.</div></div>'+
@@ -5739,7 +5740,7 @@ function villaFallbackStudio(){
  '<small>Las partidas 3D originales no se modifican.</small></footer>';
  document.body.append(root);
  let el=id=>root.querySelector("#"+id),canvas=el("lite-canvas"),ctx=canvas.getContext("2d"),
-  slot=1,selected=-1,pending=null,limit=60,hist=[],redo=[],drag=false,px=0,pz=0,
+  slot=1,floorLevel=0,zoneName="Casa principal",selected=-1,pending=null,limit=60,hist=[],redo=[],drag=false,px=0,pz=0,
   room={v:1,n:4,day:3,wall:"#ffe7ef",floor:"#e9c2a8",list:[],coins:0,stars:0},
   S=30,T=16,CX=400,CY=260;
  const icons=["🛏️","🛋️","🍳","🛁","🍽️","🧸","🎮","🗂️","🌻","🪴","💡","🪞","🧸","🧁","📻","🐾","🎀"];
@@ -5777,8 +5778,19 @@ function villaFallbackStudio(){
   ctx.fillStyle="#fff8f2de";ctx.fillRect(12,13,Math.min(W-24,180),27);ctx.fillStyle="#99556d";ctx.font="bold 12px Arial";ctx.textAlign="left";
   ctx.fillText(room.list.length+" muebles · "+room.n*2+"×"+room.n*2,22,32);
  }
- function save(){try{localStorage.setItem("dhd2-lite-free"+slot,JSON.stringify(room))}catch{notice("Espacio agotado. Exporta una copia.")}}
- function load(){try{room=JSON.parse(localStorage.getItem("dhd2-lite-free"+slot))||{v:1,n:4,day:3,wall:"#ffe7ef",floor:"#e9c2a8",list:[],coins:0,stars:0}}catch{}selected=-1;pending=null;hist=[];redo=[];show();draw()}
+ const liteKey=()=>floorLevel===0&&zoneName==="Casa principal"?"dhd2-lite-free"+slot:"dhd2-lite-free"+slot+"-"+floorLevel+"-"+villaVillage.findIndex(z=>z[0]===zoneName);
+ function liteNewRoom(){
+   let entry=villaVillage.find(z=>z[0]===zoneName)||villaVillage[0];
+   return {v:1,n:4,day:3,weather:"Soleado",season:"Primavera",wall:entry[1],floor:entry[2],list:[],coins:0,stars:0};
+ }
+ function save(){try{localStorage.setItem(liteKey(),JSON.stringify(room))}catch{notice("Espacio agotado. Exporta una copia.")}}
+ function load(){
+   try{
+     let data=JSON.parse(localStorage.getItem(liteKey()));
+     room=data&&Array.isArray(data.list)&&data.n>=3&&data.n<=8?data:liteNewRoom();
+   }catch{room=liteNewRoom()}
+   selected=-1;pending=null;hist=[];redo=[];el("lite-floor").value=String(floorLevel);show();draw();
+ }
  function valid(obj,index=-1){return Math.abs(obj.x)<room.n-.25&&Math.abs(obj.z)<room.n-.25&&!room.list.some((p,i)=>i!==index&&ot[obj.id].kind!=="rug"&&ot[p.id].kind!=="rug"&&Math.abs(p.x-obj.x)<.8&&Math.abs(p.z-obj.z)<.7)}
  function show(){
   let search=el("lite-search").value.toLocaleLowerCase("es"),cat=el("lite-room").value,theme=el("lite-collection").value;
@@ -5792,6 +5804,48 @@ function villaFallbackStudio(){
  el("lite-room").onchange=el("lite-collection").onchange=()=>{limit=60;show()};
  el("lite-search").oninput=()=>{limit=60;show()};el("lite-more").onclick=()=>{limit+=60;show()};
  el("lite-slot").onchange=e=>{save();slot=+e.target.value;load()};
+ el("lite-floor").onchange=e=>{save();floorLevel=+e.target.value;load();notice("Ahora decoras: "+e.target.selectedOptions[0].textContent)};
+ function liteDialog(title,body){let old=root.querySelector("#lite-dialog");old?.remove();
+   let dlg=document.createElement("dialog");dlg.id="lite-dialog";dlg.style.cssText="border:2px solid #eab9cc;border-radius:22px;padding:20px;max-width:min(580px,93vw);max-height:85vh;overflow:auto;background:#fff9fc;color:#805267;box-shadow:0 20px 70px #4225367a;font:15px Nunito,Arial";
+   dlg.innerHTML='<h2 style="margin:0 0 12px;color:#b24f7b">'+title+'</h2>'+body+'<p><button id="lite-dialog-close">Cerrar</button></p>';
+   root.append(dlg);dlg.querySelector("#lite-dialog-close").onclick=()=>dlg.close();dlg.addEventListener("close",()=>dlg.remove(),{once:true});dlg.showModal();return dlg;
+ }
+ el("lite-town").onclick=()=>{
+   let dlg=liteDialog("Explorar Villa Algodón",'<p>25 lugares con sus propias plantas y decoraciones, sin perder tu casa.</p><div id="lite-places" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px"></div>');
+   let box=dlg.querySelector("#lite-places");
+   villaVillage.forEach(([name,color,ground,description])=>{let b=document.createElement("button");b.type="button";b.style.cssText="text-align:left;white-space:normal;min-height:75px;border-left:7px solid "+color;b.innerHTML='<b>'+name+'</b><br><small>'+description+'</small>';
+   b.onclick=()=>{save();zoneName=name;floorLevel=0;el("lite-floor").value="0";load();dlg.close();notice("Visitando "+name)};box.append(b)});
+ };
+ el("lite-climate").onclick=()=>{
+   let seasons=["Primavera","Verano","Otoño","Invierno"],climates=["Soleado","Lluvia suave","Tormenta","Nieve","Niebla","Atardecer rosado","Noche estrellada"];
+   let dlg=liteDialog("Hora, clima y estaciones",'<p>Los cambios modifican la iluminación y el ambiente de tu estancia.</p><label>Hora <input id="lc-hour" type="range" min="0" max="6" step="1" value="'+(room.day??3)+'"></label> <span id="lc-hour-label"></span><p><label>Estación <select id="lc-season">'+seasons.map(x=>'<option>'+x+'</option>').join("")+'</select></label></p><p><label>Tiempo <select id="lc-weather">'+climates.map(x=>'<option>'+x+'</option>').join("")+'</select></label></p><button id="lc-apply">Aplicar ambiente</button>');
+   let names=["Medianoche","Amanecer","Mañana","Mediodía","Tarde","Atardecer","Noche"];
+   dlg.querySelector("#lc-hour-label").textContent=names[room.day??3];
+   dlg.querySelector("#lc-hour").oninput=e=>dlg.querySelector("#lc-hour-label").textContent=names[+e.target.value];
+   dlg.querySelector("#lc-season").value=room.season||"Primavera";dlg.querySelector("#lc-weather").value=room.weather||"Soleado";
+   dlg.querySelector("#lc-apply").onclick=()=>{checkpoint();room.day=+dlg.querySelector("#lc-hour").value;room.season=dlg.querySelector("#lc-season").value;room.weather=dlg.querySelector("#lc-weather").value;draw();save();dlg.close();notice("Ambiente actualizado")};
+ };
+ el("lite-contracts").onclick=()=>{
+   let dlg=liteDialog("Encargos de diseño",'<p>Decora el lugar indicado con muebles de su temática y evalúa tu resultado. Los premios solo se entregan una vez.</p><div id="lc-jobs"></div>');
+   let jobs=dlg.querySelector("#lc-jobs"),done=JSON.parse(localStorage.getItem("dhd2-lite-contracts-"+slot)||"[]");
+   villaContracts.forEach((job,id)=>{
+     let group=document.createElement("div");group.style.cssText="padding:10px;border-bottom:1px solid #eed1dd";
+     let title=document.createElement("b");title.textContent=job.title+(done.includes(id)?" · ✓ Terminado":"");
+     let info=document.createElement("p");info.textContent=job.place+" · "+job.room+" · "+job.theme+" · "+job.needed+" muebles";info.style.margin="4px 0";
+     let btn=document.createElement("button");btn.type="button";btn.textContent=done.includes(id)?"Evaluar de nuevo":"Evaluar encargo";
+     btn.onclick=()=>{
+       if(zoneName!==job.place){notice("Visita primero "+job.place);return}
+       let match=room.list.filter(x=>ot[x.id]?.room===job.room).length;
+       let theme=room.list.filter(x=>ot[x.id]?.collection===job.theme).length;
+       let variety=new Set(room.list.map(x=>ot[x.id]?.fam??ot[x.id]?.cat)).size;
+       let stars=Math.min(5,Math.round((Math.min(1,match/job.needed)*.55+Math.min(1,theme/2)*.3+Math.min(1,variety/4)*.15)*5));
+       if(stars>=4&&!done.includes(id)){done.push(id);localStorage.setItem("dhd2-lite-contracts-"+slot,JSON.stringify(done));room.coins=(room.coins||0)+100+stars*20;save();title.textContent=job.title+" · ✓ Terminado"}
+       notice(job.title+": "+stars+"/5 estrellas"+(stars<4?" · añade más piezas de la colección":" · ¡buen trabajo!"));
+     };
+     group.append(title,info,btn);jobs.append(group);
+   });
+ };
+
  el("lite-back").onclick=()=>{save();window.removeEventListener("resize",draw);root.remove();style.remove();Qn.hidden=false;$i()};
  el("lite-save").onclick=()=>{save();notice("Diseño 2D guardado.")};
  el("lite-undo").onclick=()=>{if(!hist.length)return;redo.push(copy());room=hist.pop();selected=-1;draw();save()};
