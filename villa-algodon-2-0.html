@@ -579,6 +579,66 @@ section > svg {
     width: 26vh;
   }
 }
+
+/* VILLA STUDIO STORYBOOK CSS */
+#villa-studio-home{position:fixed;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:clamp(20px,4.2vw,65px);padding-top:72px;pointer-events:none;z-index:2}
+#villa-studio-home .va-studio-panel{box-sizing:border-box;pointer-events:auto;width:min(560px,45vw);max-height:calc(100dvh - 105px);padding:clamp(18px,2.4vw,36px);border:2px solid #fff9f4;border-radius:33px;background:linear-gradient(160deg,#fffdfaeb,#fff3efed);box-shadow:0 12px 0 #c28aa375,0 30px 60px #7f536850;backdrop-filter:blur(20px);overflow:auto;scrollbar-color:#d5a5b6 transparent;scrollbar-width:thin}
+#villa-studio-home .va-studio-eyebrow{display:flex;align-items:center;gap:8px;color:#b57790;font-size:10px;font-weight:900;letter-spacing:.11em}
+#villa-studio-home .va-studio-eyebrow>span{font-size:17px}
+#villa-studio-home .va-studio-eyebrow>i{height:1px;width:22px;background:#d7adbb}
+#villa-studio-home .va-studio-headline{font:clamp(48px,5.5vw,81px)/.79 bubble,Arial;letter-spacing:-.05em;transform:rotate(-3deg);transform-origin:left center;margin:22px 0 29px;text-shadow:0 3px #a963823c}
+#villa-studio-home .va-studio-headline span,#villa-studio-home .va-studio-headline strong{display:block;color:#eea3b3;font-weight:400;-webkit-text-stroke:4px #fffdf6;paint-order:stroke}
+#villa-studio-home .va-studio-headline strong{color:#c9759f;margin-left:.23em}
+#villa-studio-home .va-studio-headline small{display:block;color:#b4768d;letter-spacing:.19em;font:900 11px Nunito,Arial;margin-top:22px;transform:rotate(3deg)}
+#villa-studio-home .va-studio-lead{font-size:15px;line-height:1.55;color:#8f6874;margin:0 0 19px}
+#villa-studio-home .va-studio-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#villa-studio-home .va-studio-primary>button{width:100%;border:2px solid #fff;border-radius:17px;box-shadow:0 5px #ca9dac,0 10px 24px #a4778640;display:flex;align-items:center;justify-content:center;gap:9px;white-space:normal;min-height:53px;padding:10px;font-size:14px;font-weight:900;transition:transform .2s,box-shadow .2s}
+#villa-studio-home .va-studio-start{color:#fff;background:linear-gradient(125deg,#d47ca1,#b6648b);box-shadow:0 6px #965678,0 10px 24px #a4778640}
+#villa-studio-home .va-studio-create{color:#9e5e7d;background:linear-gradient(125deg,#fff9f3,#f9e6df)}
+#villa-studio-home .va-studio-primary>button:only-child{grid-column:span 2}
+#villa-studio-home .va-studio-stats{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 21px}
+#villa-studio-home .va-studio-stats span{font-size:10px;font-weight:800;border:1px solid #ead2d9;padding:6px 10px;background:#fff9f4;border-radius:99px;color:#b17b8a}
+#villa-studio-home .va-studio-section-label{font-size:11px;font-weight:900;letter-spacing:.16em;color:#a77587;margin-bottom:12px}
+#villa-studio-home .va-studio-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#villa-studio-home .va-studio-option{box-sizing:border-box;min-width:0;min-height:88px;padding:12px;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;white-space:normal;border-radius:17px;border:2px solid #fff;background:#fffaf6;box-shadow:0 4px #e6c6d0,0 9px 16px #ab869b2a;color:#81546b;transition:transform .2s}
+#villa-studio-home .va-studio-option:nth-child(4n+1){background:#e8f5ec}
+#villa-studio-home .va-studio-option:nth-child(4n+2){background:#f9e9ee}
+#villa-studio-home .va-studio-option:nth-child(4n+3){background:#fff1df}
+#villa-studio-home .va-studio-option:nth-child(4n+4){background:#f0ebfb}
+#villa-studio-home .va-studio-option svg{height:24px;width:24px;flex-shrink:0;color:#a96c86}
+#villa-studio-home .va-studio-option>span{font-weight:900;font-size:13px;line-height:1.28}
+#villa-studio-home .va-studio-option small{display:block;font-weight:500;font-size:10px;margin-top:4px;color:#947c85}
+#villa-studio-home .va-studio-primary button:hover,#villa-studio-home .va-studio-option:hover,#villa-studio-home .va-studio-bottom button:hover{transform:translateY(-3px)}
+#villa-studio-home .va-studio-bottom{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:19px;border-top:1px solid #ead0dc;padding-top:16px}
+#villa-studio-home .va-studio-link{border:1px solid #e8cfd8;border-radius:99px;background:#fff9f5;color:#976781;min-height:35px;font-size:12px;padding:8px 11px;box-shadow:none}
+#villa-studio-home .va-studio-link svg{width:16px;height:16px}
+#villa-studio-home .va-studio-tagline{position:absolute;right:4%;bottom:8%;text-align:right;color:#b47688;text-shadow:0 3px 8px #fff}
+#villa-studio-home .va-studio-tagline span{display:block;font-size:12px;letter-spacing:.2em;font-weight:900}
+#villa-studio-home .va-studio-tagline strong{display:block;font:clamp(23px,3vw,42px) bubble;color:#bb7994;-webkit-text-stroke:2px #fff9f1;paint-order:stroke;margin-top:5px}
+#backVilla .va-studio-back{border-radius:99px;background:#fff8f1de;color:#8b5a71;backdrop-filter:blur(9px);border:2px solid white;box-shadow:0 4px 14px #b88d9b40;min-height:39px;font-size:12px}
+#backVilla .va-studio-back svg{width:18px;height:18px}
+@media(max-width:850px){
+ #villa-studio-home{padding:60px 10px 12px;justify-content:center;align-items:flex-start}
+ #villa-studio-home .va-studio-panel{width:min(670px,96vw);max-height:calc(100dvh - 70px);border-radius:25px;padding:19px}
+ #villa-studio-home .va-studio-tagline{display:none}
+ #villa-studio-home .va-studio-headline{font-size:clamp(45px,11vw,70px)}
+}
+@media(max-width:460px){
+ #villa-studio-home .va-studio-cards{gap:7px}
+ #villa-studio-home .va-studio-option{padding:8px;min-height:79px;gap:6px}
+ #villa-studio-home .va-studio-option svg{height:18px;width:18px}
+ #villa-studio-home .va-studio-option>span{font-size:11px}
+ #villa-studio-home .va-studio-option small{font-size:9px}
+ #villa-studio-home .va-studio-primary>button{font-size:12px;min-height:45px;padding:6px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #villa-studio-home{padding-top:45px}
+ #villa-studio-home .va-studio-panel{max-height:calc(100dvh - 55px)}
+ #villa-studio-home .va-studio-headline{font-size:45px;margin:12px 0}
+ #villa-studio-home .va-studio-lead{font-size:12px;margin:0 0 7px}
+}
+@media(prefers-reduced-motion:reduce){#villa-studio-home *,#villa-studio-home *:before,#villa-studio-home *:after{animation:none!important;transition:none!important}}
+
 </style>
 <style>#adventure {
   position: fixed;
