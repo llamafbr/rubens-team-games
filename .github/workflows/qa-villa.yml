@@ -1,0 +1,21 @@
+name: Villa Algodon - comprobaciones de integridad
+on:
+  push:
+    paths:
+      - "villa-algodon-2-0.html"
+      - "villa-algodon-web.html"
+      - "scripts/qa-villa.cjs"
+      - ".github/workflows/qa-villa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validar HTML, JavaScript, catálogo, pueblo, encargos y enlaces
+        run: node scripts/qa-villa.cjs
