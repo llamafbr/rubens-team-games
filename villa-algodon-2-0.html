@@ -6942,6 +6942,89 @@ function villaLivingMenu(){
  '<p><small>Energía: '+Math.round(life.energy??100)+'% · Alegría: '+Math.round(life.joy??90)+'% · Actividades: '+(life.finished||0)+'</small></p>');
 }
 
+
+/* HISTORIA: ocho capítulos de restauración con condiciones de finalización reales.
+   Texto y ambientación originales. Reutiliza el pueblo y el catálogo existentes. */
+var villaChapters=[
+ {name:"Una llave entre flores",place:"Casa principal",room:"Dormitorios",need:2,
+  intro:"Al llegar a Villa Algodón descubres una pequeña casa abandonada. Miel te entrega su llave y te pide transformarla en un hogar.",
+  ending:"Entre las cortinas aparece una nota antigua: «Cada casa cuenta la historia de quien aprende a quererla»."},
+ {name:"El aroma de la primera merienda",place:"Cafetería",room:"Comedores",need:4,
+  intro:"La cafetería ha perdido su clientela. Su dueña sueña con volver a reunir a los vecinos alrededor de una mesa.",
+  ending:"La primera visita deja una postal del viejo pueblo, con una marca sobre el bosque."},
+ {name:"El invernadero escondido",place:"Floristería",room:"Plantas y flores",need:4,
+  intro:"Ariadna, la florista, guarda semillas de una planta que solo florece cuando la villa celebra algo importante.",
+  ending:"La flor crece. Entre sus hojas aparece un diminuto mapa hacia una casa del bosque."},
+ {name:"La habitación de los viajeros",place:"Hotel",room:"Dormitorios",need:5,
+  intro:"El hotel recibe a dos hermanas que nunca han tenido una habitación para ellas. Diseña un espacio donde ambas se sientan en casa.",
+  ending:"Las hermanas dejan un álbum de recuerdos con una fotografía del antiguo castillo."},
+ {name:"Luces en el sendero",place:"Bosque",room:"Jardines y exteriores",need:4,
+  intro:"Una senda olvidada ha quedado a oscuras. Decórala con bancos y rincones que inviten a descansar.",
+  ending:"Una luciérnaga guía a Miel hasta una caja de música enterrada junto a un árbol."},
+ {name:"La sala de los pequeños sueños",place:"Centro comercial",room:"Habitaciones gaming",need:5,
+  intro:"La juventud de la villa quiere abrir un espacio de juego y creatividad para reunirse sin importar la estación.",
+  ending:"La sala abre sus puertas. Un cartel anuncia la fiesta de verano que se celebrará junto al mar."},
+ {name:"El festival de la costa",place:"Playa",room:"Jardines y exteriores",need:5,
+  intro:"La villa prepara su fiesta anual. Hace falta un lugar cálido, luminoso y lleno de recuerdos para los visitantes.",
+  ending:"Con la música y las luces aparece una nueva pista: la última invitación procede del castillo."},
+ {name:"El corazón de Villa Algodón",place:"Castillo",room:"Decoración de temporada",need:6,
+  intro:"El castillo abre por primera vez en muchos años. Todos los amigos se reúnen para celebrar lo que han creado juntos.",
+  ending:"Miel te entrega el título de Diseñador de Villa Algodón. El pueblo ya tiene un lugar para cada historia, incluida la tuya."}
+];
+function villaStoryMenu(){
+ if(we){M("Confirma el objeto antes de abrir el diario");return}
+ let completed=P.completedChapters||[];
+ let cards=villaChapters.map((chapter,i)=>{
+  let open=i===0||completed.includes(i-1),done=completed.includes(i);
+  return '<p><b>'+(done?"✓ ":open?"📖 ":"🔒 ")+(i+1)+". "+chapter.name+'</b><br><small>'+chapter.place+' · '+chapter.need+' objetos de '+chapter.room+'</small></p>'+
+  f(Hi,done?"Volver a leer":open?"Abrir capítulo":"Capítulo bloqueado",()=>{
+   if(open)villaStoryChapter(i);else M("Completa el capítulo anterior");
+  },"wide "+(done?"active":""));
+ }).join("");
+ w("Diario de la villa",'<p>Una historia original de ocho capítulos. Explora, decora y conoce lo que cada rincón significa para sus habitantes.</p>'+
+ '<p><b>Avance:</b> '+completed.length+' / '+villaChapters.length+' capítulos · '+(P.xp||0)+' XP</p>'+cards);
+}
+function villaStoryChapter(id){
+ let c=villaChapters[id],done=(P.completedChapters||[]).includes(id);
+ let used=P.zone===c.place?P.list.filter(o=>ot[o.id]?.room===c.room).length:0;
+ let ready=P.zone===c.place&&used>=c.need;
+ let content='<p style="font-size:17px;line-height:1.55">'+(done?c.ending:c.intro)+'</p>'+
+ '<p><b>Objetivo:</b> '+c.place+' · Colocar '+c.need+' objetos de '+c.room+'.</p>'+
+ '<p>Progreso actual: '+used+' / '+c.need+' · '+(P.zone||"Casa principal")+'</p>';
+ if(done)content+=f(Jn,"Volver al diario",villaStoryMenu,"wide hot");
+ else{
+  content+=f(Ga,P.zone===c.place?"Ya estás en el lugar":"Viajar a "+c.place,()=>{villaChangeZone(c.place)},"wide");
+  content+=f(bn,ready?"Terminar capítulo y recibir recompensa":"Comprobar objetivo",()=>{
+   if(!ready){M("Aún faltan "+Math.max(0,c.need-used)+" objetos adecuados");return}
+   P.completedChapters=(P.completedChapters||[]).concat(id);
+   P.xp=(P.xp||0)+75;P.coins=(P.coins||0)+125;
+   P.designerLevel=1+Math.floor(P.xp/150);
+   gt(!0);
+   w("Capítulo completado",'<p>'+c.ending+'</p><p><b>+75 XP · +125 botones</b></p>'+
+    f(Hi,"Continuar el diario",villaStoryMenu,"wide hot"));
+  },"wide hot");
+ }
+ w((id+1)+". "+c.name,content);
+}
+function villaProgressMenu(){
+ let completed=P.completedChapters||[],jobs=P.completedContracts||[];
+ let achievements=[
+  ["Primer hogar",P.list.length>=5],
+  ["Diseñador profesional",jobs.length>=1],
+  ["Pequeños pasos",completed.length>=2],
+  ["Coleccionista",new Set(P.list.map(o=>ot[o.id]?.collection).filter(Boolean)).size>=5],
+  ["Amor por las plantas",(P.plantsCared||0)>=5],
+  ["Chef de la villa",(P.mealsMade||0)>=5],
+  ["Amigo de los animales",(P.petsFed||0)>=5],
+  ["Villa de ensueño",completed.length>=8]
+ ];
+ w("Mi estudio · progresión",
+  '<p><b>Nivel de diseñador:</b> '+(1+Math.floor((P.xp||0)/150))+' · '+(P.xp||0)+' XP · '+(P.coins||0)+' botones</p>'+
+  '<p>Capítulos '+completed.length+'/8 · Encargos '+jobs.length+'/8 · Objetos usados '+P.list.length+'</p>'+
+  '<h3>Logros de decoración</h3>'+achievements.map(([name,ach])=>'<p>'+(ach?"✓ ":"○ ")+name+'</p>').join("")+
+  f(Hi,"Ir al diario",villaStoryMenu,"wide"));
+}
+
 function villaExtraMenu(){
  let items=[
  [Ja,"Hora, clima y estaciones",villaWeatherMenu],
@@ -6952,7 +7035,9 @@ function villaExtraMenu(){
  [Ga,"Pueblo y establecimientos",villaVillageMenu],
  [Wi,"Mascotas y vida cotidiana",villaPetMenu],
  [Wi,"Vida libre con Miel",villaLivingMenu],
- [Hi,"Encargos de diseño",villaDesignerMenu]
+ [Hi,"Encargos de diseño",villaDesignerMenu],
+ [Hi,"Historia de Villa Algodón",villaStoryMenu],
+ [Hi,"Progreso y logros",villaProgressMenu]
  ];
  w("Herramientas Villa Algodón 2.0",'<p>Decora, construye, explora y personaliza tu hogar.</p>'+
  items.map(([icon,name,run])=>f(icon,name,run,"wide")).join(""));
