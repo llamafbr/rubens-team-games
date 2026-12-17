@@ -5728,7 +5728,7 @@ function villaFallbackStudio(){
  root.innerHTML='<header><button id="lite-back">← Volver</button><b>VILLA ALGODÓN · MODO CREATIVO 2D</b><label>Casa <select id="lite-slot">'+
  Array.from({length:6},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></label>'+
  '<label>Planta <select id="lite-floor"><option value="0">Planta baja</option><option value="1">Primera planta</option><option value="2">Segunda planta</option><option value="3">Buhardilla</option></select></label><button id="lite-town">Pueblo (25 lugares)</button><button id="lite-contracts">Encargos</button><button id="lite-climate">Hora y clima</button>'+
- '<span id="lite-location" style="font-size:12px;font-weight:bold">Casa principal</span><button id="lite-save">Guardar</button><button id="lite-undo">Deshacer</button><button id="lite-redo">Rehacer</button><button id="lite-export">Exportar JSON</button></header>'+
+ '<span id="lite-location" style="font-size:12px;font-weight:bold">Casa principal</span><button id="lite-save">Guardar</button><button id="lite-undo">Deshacer</button><button id="lite-redo">Rehacer</button><button id="lite-export">Exportar JSON</button><button id="lite-import">Importar copia</button><input id="lite-import-file" type="file" accept=".json,application/json" hidden></header>'+
  '<main><div class="scene"><canvas id="lite-canvas" aria-label="Habitación isométrica" tabindex="0"></canvas>'+
  '<div class="hint" id="lite-hint">Editor alternativo sin WebGL 2. Elige un mueble y toca el suelo.</div></div>'+
  '<aside><div class="filters"><input id="lite-search" placeholder="Buscar muebles" type="search">'+
@@ -5862,12 +5862,39 @@ function villaFallbackStudio(){
 
  el("lite-back").onclick=()=>{save();window.removeEventListener("resize",draw);root.remove();style.remove();Qn.hidden=false;$i()};
  el("lite-save").onclick=()=>{save();notice("Diseño 2D guardado.")};
- el("lite-undo").onclick=()=>{if(!hist.length)return;redo.push(copy());room=hist.pop();selected=-1;draw();save()};
- el("lite-redo").onclick=()=>{if(!redo.length)return;hist.push(copy());room=redo.pop();selected=-1;draw();save()};
+ el("lite-undo").onclick=()=>{if(!hist.length)return notice("No hay cambios para deshacer.");redo.push(copy());room=hist.pop();selected=-1;draw();save();notice("Cambio deshecho.")};
+ el("lite-redo").onclick=()=>{if(!redo.length)return notice("No hay cambios para rehacer.");hist.push(copy());room=redo.pop();selected=-1;draw();save();notice("Cambio rehecho.")};
  el("lite-rotate").onclick=()=>{if(selected<0)return;checkpoint();room.list[selected].r=(room.list[selected].r+90)%360;draw();save()};
  el("lite-duplicate").onclick=()=>{if(selected<0)return;let o={...room.list[selected],x:room.list[selected].x+1,z:room.list[selected].z+1};if(!valid(o))return notice("No hay sitio");checkpoint();room.list.push(o);selected=room.list.length-1;draw();save()};
  el("lite-delete").onclick=()=>{if(selected<0)return;checkpoint();room.list.splice(selected,1);selected=-1;draw();save()};
  el("lite-color").oninput=e=>{if(selected<0)return;room.list[selected].c=parseInt(e.target.value.slice(1),16);draw();save()};
+ el("lite-import").onclick=()=>el("lite-import-file").click();
+ el("lite-import-file").onchange=async e=>{
+   let file=e.target.files?.[0];e.target.value="";
+   if(!file)return;
+   if(file.size>6500000)return notice("La copia es demasiado grande (máximo 6,5 MB).");
+   try{
+     let data=JSON.parse(await file.text());
+     let rooms={};
+     if(data?.format==="VillaAlgodon2D"&&data.version===2&&data.rooms&&typeof data.rooms==="object"){
+       rooms=data.rooms;
+     }else if(data?.v===1&&Array.isArray(data.list))rooms={[liteKey()]:JSON.stringify(data)};
+     else throw Error("Formato de copia no reconocido");
+     let entries=Object.entries(rooms);
+     if(!entries.length||entries.length>105)throw Error("Copia vacía o con demasiadas habitaciones");
+     let prefix="dhd2-lite-free"+slot;
+     for(let [key,raw] of entries){
+       if(!key.startsWith(prefix)||!/^dhd2-lite-free[1-6](?:-[0-3]-\\d{1,2})?$/.test(key))throw Error("Ranura incompatible");
+       let val=typeof raw==="string"?JSON.parse(raw):raw;
+       if(val?.v!==1||!Array.isArray(val.list)||val.list.length>800||!Number.isInteger(val.n)||val.n<3||val.n>8||
+          !val.list.every(o=>o&&Number.isInteger(o.id)&&o.id>=0&&o.id<ot.length&&
+          [o.x,o.y,o.z,o.r].every(Number.isFinite)&&Number.isInteger(o.c)&&o.c>=0&&o.c<=16777215))throw Error("La copia contiene muebles inválidos");
+     }
+     if(!confirm("¿Restaurar "+entries.length+" espacios? Se reemplazarán las habitaciones coincidentes de la casa "+slot+"."))return;
+     for(let [key,raw] of entries)localStorage.setItem(key,typeof raw==="string"?raw:JSON.stringify(raw));
+     load();notice("Copia restaurada: "+entries.length+" espacios.");
+   }catch(err){notice("No se pudo importar: "+err.message)}
+ };
  el("lite-export").onclick=()=>{
    save();
    let spaces={};
