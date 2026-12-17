@@ -6201,6 +6201,33 @@ var villaContracts=[
  {title:"Tienda de peluches",place:"Tienda de muebles",room:"Peluches y juguetes",theme:"Cotton Candy",needed:7,budget:490},
  {title:"Decorar para Navidad",place:"Hotel",room:"Decoración de temporada",theme:"Winter Wonderland",needed:7,budget:510}
 ];
+/* Historia compartida entre los editores 2D y 3D. */
+var villaChapters=[
+ {name:"Una llave entre flores",place:"Casa principal",room:"Dormitorios",need:2,
+  intro:"Al llegar a Villa Algodón descubres una pequeña casa abandonada. Miel te entrega su llave y te pide transformarla en un hogar.",
+  ending:"Entre las cortinas aparece una nota antigua: «Cada casa cuenta la historia de quien aprende a quererla»."},
+ {name:"El aroma de la primera merienda",place:"Cafetería",room:"Comedores",need:4,
+  intro:"La cafetería ha perdido su clientela. Su dueña sueña con volver a reunir a los vecinos alrededor de una mesa.",
+  ending:"La primera visita deja una postal del viejo pueblo, con una marca sobre el bosque."},
+ {name:"El invernadero escondido",place:"Floristería",room:"Plantas y flores",need:4,
+  intro:"Ariadna, la florista, guarda semillas de una planta que solo florece cuando la villa celebra algo importante.",
+  ending:"La flor crece. Entre sus hojas aparece un diminuto mapa hacia una casa del bosque."},
+ {name:"La habitación de los viajeros",place:"Hotel",room:"Dormitorios",need:5,
+  intro:"El hotel recibe a dos hermanas que nunca han tenido una habitación para ellas. Diseña un espacio donde ambas se sientan en casa.",
+  ending:"Las hermanas dejan un álbum de recuerdos con una fotografía del antiguo castillo."},
+ {name:"Luces en el sendero",place:"Bosque",room:"Jardines y exteriores",need:4,
+  intro:"Una senda olvidada ha quedado a oscuras. Decórala con bancos y rincones que inviten a descansar.",
+  ending:"Una luciérnaga guía a Miel hasta una caja de música enterrada junto a un árbol."},
+ {name:"La sala de los pequeños sueños",place:"Centro comercial",room:"Habitaciones gaming",need:5,
+  intro:"La juventud de la villa quiere abrir un espacio de juego y creatividad para reunirse sin importar la estación.",
+  ending:"La sala abre sus puertas. Un cartel anuncia la fiesta de verano que se celebrará junto al mar."},
+ {name:"El festival de la costa",place:"Playa",room:"Jardines y exteriores",need:5,
+  intro:"La villa prepara su fiesta anual. Hace falta un lugar cálido, luminoso y lleno de recuerdos para los visitantes.",
+  ending:"Con la música y las luces aparece una nueva pista: la última invitación procede del castillo."},
+ {name:"El corazón de Villa Algodón",place:"Castillo",room:"Decoración de temporada",need:6,
+  intro:"El castillo abre por primera vez en muchos años. Todos los amigos se reúnen para celebrar lo que han creado juntos.",
+  ending:"Miel te entrega el título de Diseñador de Villa Algodón. El pueblo ya tiene un lugar para cada historia, incluida la tuya."}
+];
 function villaFallbackStudio(){
  if(document.getElementById("villa-lite"))return;
  let root=document.createElement("section"),style=document.createElement("style");
@@ -7270,32 +7297,7 @@ function villaLivingMenu(){
 
 /* HISTORIA: ocho capítulos de restauración con condiciones de finalización reales.
    Texto y ambientación originales. Reutiliza el pueblo y el catálogo existentes. */
-var villaChapters=[
- {name:"Una llave entre flores",place:"Casa principal",room:"Dormitorios",need:2,
-  intro:"Al llegar a Villa Algodón descubres una pequeña casa abandonada. Miel te entrega su llave y te pide transformarla en un hogar.",
-  ending:"Entre las cortinas aparece una nota antigua: «Cada casa cuenta la historia de quien aprende a quererla»."},
- {name:"El aroma de la primera merienda",place:"Cafetería",room:"Comedores",need:4,
-  intro:"La cafetería ha perdido su clientela. Su dueña sueña con volver a reunir a los vecinos alrededor de una mesa.",
-  ending:"La primera visita deja una postal del viejo pueblo, con una marca sobre el bosque."},
- {name:"El invernadero escondido",place:"Floristería",room:"Plantas y flores",need:4,
-  intro:"Ariadna, la florista, guarda semillas de una planta que solo florece cuando la villa celebra algo importante.",
-  ending:"La flor crece. Entre sus hojas aparece un diminuto mapa hacia una casa del bosque."},
- {name:"La habitación de los viajeros",place:"Hotel",room:"Dormitorios",need:5,
-  intro:"El hotel recibe a dos hermanas que nunca han tenido una habitación para ellas. Diseña un espacio donde ambas se sientan en casa.",
-  ending:"Las hermanas dejan un álbum de recuerdos con una fotografía del antiguo castillo."},
- {name:"Luces en el sendero",place:"Bosque",room:"Jardines y exteriores",need:4,
-  intro:"Una senda olvidada ha quedado a oscuras. Decórala con bancos y rincones que inviten a descansar.",
-  ending:"Una luciérnaga guía a Miel hasta una caja de música enterrada junto a un árbol."},
- {name:"La sala de los pequeños sueños",place:"Centro comercial",room:"Habitaciones gaming",need:5,
-  intro:"La juventud de la villa quiere abrir un espacio de juego y creatividad para reunirse sin importar la estación.",
-  ending:"La sala abre sus puertas. Un cartel anuncia la fiesta de verano que se celebrará junto al mar."},
- {name:"El festival de la costa",place:"Playa",room:"Jardines y exteriores",need:5,
-  intro:"La villa prepara su fiesta anual. Hace falta un lugar cálido, luminoso y lleno de recuerdos para los visitantes.",
-  ending:"Con la música y las luces aparece una nueva pista: la última invitación procede del castillo."},
- {name:"El corazón de Villa Algodón",place:"Castillo",room:"Decoración de temporada",need:6,
-  intro:"El castillo abre por primera vez en muchos años. Todos los amigos se reúnen para celebrar lo que han creado juntos.",
-  ending:"Miel te entrega el título de Diseñador de Villa Algodón. El pueblo ya tiene un lugar para cada historia, incluida la tuya."}
-];
+
 function villaStoryMenu(){
  if(we){M("Confirma el objeto antes de abrir el diario");return}
  let completed=P.completedChapters||[];
