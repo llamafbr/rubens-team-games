@@ -17,7 +17,20 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
  let errors=[];page.on("pageerror",error=>errors.push(error.message));
  await page.goto(base,{waitUntil:"domcontentloaded"});
- await office(page);
+ try{await office(page)}catch(error){
+  console.log("BOOT DIAGNOSTIC",JSON.stringify(await page.evaluate(()=>({
+   hasOffice:!!document.querySelector("#va-agency-office"),
+   no3d:document.querySelector("#villa-3d-unavailable")?.innerText?.().slice(0,600)||null,
+   visible:document.body.innerText.slice(0,600),
+   context:!!document.createElement("canvas").getContext("webgl2"),
+   canvas:!!document.querySelector("#view"),
+   hasStudio:typeof window.openStudio,
+   hasApi:typeof window.villaAgencyShowOffice
+  }))));
+  console.log("PAGE ERRORS",JSON.stringify(errors));
+  await page.screenshot({path:output+"/diagnostico-webgl.png",fullPage:true});
+  throw error;
+ }
  check("Inicio en agencia profesional 3D",await page.locator("#va-agency-office").isVisible());
  check("El juego no carga editor 2D",await page.locator("#villa-lite").count()===0);
  check("No aparece aviso por GPU",await page.locator("#villa-3d-unavailable").count()===0);
