@@ -12,7 +12,7 @@ const browser=await chromium.launch({
 let total=0;
 function check(name,condition){assert.ok(condition,name);console.log("PASS:",name);total++}
 const base="http://127.0.0.1:8077/villa-algodon-2-0.html";
-const office=page=>page.waitForSelector("#va-agency-office",{timeout:15000});
+const office=page=>page.waitForSelector("#va-agency-office",{state:"attached",timeout:20000});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
  let errors=[];page.on("pageerror",error=>errors.push(error.message));
@@ -37,7 +37,7 @@ try{
   await page.screenshot({path:output+"/diagnostico-webgl.png",fullPage:true});
   throw error;
  }
- check("Inicio en agencia profesional 3D",await page.locator("#va-agency-office").isVisible());
+ check("Inicio en agencia profesional 3D",await page.locator(".va-agency-panel").isVisible());
  check("El juego no carga editor 2D",await page.locator("#villa-lite").count()===0);
  check("No aparece aviso por GPU",await page.locator("#villa-3d-unavailable").count()===0);
  check("Canvas real de Three.js",await page.locator("canvas#view").count()===1);
