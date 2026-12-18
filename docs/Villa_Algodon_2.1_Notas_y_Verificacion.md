@@ -64,6 +64,13 @@ Build final SHA-256: `4143d77a5781d43e6c9080ee749e5a86d2683e005464b162ee679f6edd
 - Suelo de 24 × 20: 370 tablones agrupados en cinco conjuntos de instancias y 11 objetos de dibujo para el suelo completo.
 - Interfaz de oficina y editor revisada en escritorio y en un marco de 390 × 844. La prueba utiliza el HTML y CSS reales con el render 3D desactivado y señalizado.
 
-### Límite de esta verificación
+### Verificación adicional con navegador y WebGL 2
 
-El navegador remoto de pruebas no ofrece WebGL 2. Por ello, no se ha verificado una partida completa renderizada en GPU ni se han medido FPS. Las comprobaciones de modelos, colisiones y reutilización se ejecutaron con las clases reales de Three.js en CPU; la inspección de la interfaz no sustituye una prueba visual de la partida en un equipo con WebGL 2.
+Tras actualizar las pruebas del repositorio para los 36 vecinos y los enlaces 2.1, GitHub Actions completó **11/11 controles de integridad** y **59/59 controles del juego con WebGL 2**, usando Chrome con renderizado por software SwiftShader. El archivo del juego mantuvo el SHA-256 indicado arriba.
+
+El recorrido automatizado firmó el contrato, abrió la casa de Miel, colocó y confirmó 12 muebles de varios tipos, guardó, recargó, entregó y comprobó el pago. Después decoró otra casa con dos plantas, comprobó la persistencia independiente de ambas, generó otro encargo y lo recuperó tras reiniciar. En una ventana de 390 × 844 verificó la oficina, el editor, la confirmación de muebles, el guardado y la accesibilidad de los controles. No se registraron errores de JavaScript en escritorio ni móvil.
+
+- [Integridad: ejecución 50296657878](https://github.com/llamafbr/rubens-team-games/actions/runs/50296657878).
+- [Juego 3D y capturas: ejecución 50296657877](https://github.com/llamafbr/rubens-team-games/actions/runs/50296657877).
+
+El navegador remoto interactivo de esta sesión no ofrece WebGL 2, por lo que su revisión fue de interfaz. La prueba 3D completa sí se ejecutó en GitHub Actions con SwiftShader. No se ha medido el rendimiento en FPS ni se ha probado una GPU física concreta.

@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "villa-algodon-2-0.html"
+      - "villa-algodon-2-1.html"
       - "villa-algodon-web.html"
       - "scripts/qa-villa.cjs"
       - ".github/workflows/qa-villa.yml"
