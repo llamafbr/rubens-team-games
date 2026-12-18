@@ -44,15 +44,15 @@ const games = [
       {"label":"ZIP offline (HTML)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.4/Elmore-Early-Access-3.22.4-Juego-offline.zip"},
       {"label":"ZIP web (para servidores)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.4/Elmore-Early-Access-3.22.4-Web.zip"}
     ],
-    "banner": "/media/elmore-catalog-cover.webp",
-    "cover": "/media/elmore-catalog-cover.webp"
+    "banner": "/media/elmore-square.webp",
+    "cover": "/media/elmore-square.webp"
   },
   {
     "id": "escapa-del-boyberry",
     "name": "Escapa del BoyBerry",
     "type": "studio",
     "tag": "ESTUDIO · RUNNER 3D · ARCADE · V2.0.1",
-    "image": "/media/boyberry-cover-official.webp",
+    "image": "/media/boyberry-square.webp",
     "imageAlt": "Portada de Escapa del BoyBerry, runner arcade 3D",
     "platforms": "Navegador / Windows / Linux / Steam Deck / macOS",
     "description": "Runner 3D nocturno: escapa de Trakatra, cambia de carril, salta, deslízate, roba pruebas y consigue monedas. Seis poderes arcade y Ranked Infinito contra 19 rivales, con siete ligas.",
@@ -90,8 +90,8 @@ const games = [
         "url": "https://github.com/r1b2d1n2-glitch/escapa-del-boyberry/releases/download/v2.0.1/escapa-del-boyberry-2.0.1-macos-arm64.zip"
       }
     ],
-    "banner": "/media/boyberry-cover-official.webp",
-    "cover": "/media/boyberry-cover-official.webp"
+    "banner": "/media/boyberry-square.webp",
+    "cover": "/media/boyberry-square.webp"
   },
   {
     "id": "new-basket-random-3ds",
