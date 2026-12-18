@@ -6123,6 +6123,8 @@ function villaMenuTile(title,subtitle,icon,action,flavor=""){
  return Ne('<span class="va-icon-wrap">'+io(icon)+'</span><span class="va-tile-copy"><strong>'+title+'</strong><small>'+subtitle+'</small></span><span class="va-arrow" aria-hidden="true">›</span>',action,"va-tile "+flavor);
 }
 function $i(){
+ const shade=document.getElementById("shade");
+ if(shade){shade.hidden=true;shade.querySelector("#dialog")?.replaceChildren()}
  Qn.hidden=!1;Ge=Math.floor((J.current-1)/10);
  const current=J.current,stars=Array.isArray(J.stars)?J.stars.reduce((a,b)=>a+(Number(b)||0),0):0;
  const unlocked=Math.max(1,Math.min(250,current)),percent=Math.min(100,Math.round((unlocked-1)/250*100));
@@ -6478,7 +6480,13 @@ function villaFallbackStudio(){
    });
  };
 
- el("lite-back").onclick=()=>{save();window.removeEventListener("resize",draw);root.remove();style.remove();Qn.hidden=false;$i()};
+ el("lite-back").onclick=()=>{
+  save();window.removeEventListener("resize",draw);root.remove();style.remove();
+  const shade=document.getElementById("shade"),ui=document.getElementById("ui");
+  if(shade){shade.hidden=true;shade.querySelector("#dialog")?.replaceChildren()}
+  if(ui)ui.replaceChildren();
+  window.villaPendingRoute=null;Qn.hidden=false;$i();
+ };
  el("lite-save").onclick=()=>{save();notice("Diseño 2D guardado.")};
  el("lite-undo").onclick=()=>{if(!hist.length)return notice("No hay cambios para deshacer.");redo.push(copy());room=hist.pop();selected=-1;draw();save();notice("Cambio deshecho.")};
  el("lite-redo").onclick=()=>{if(!redo.length)return notice("No hay cambios para rehacer.");hist.push(copy());room=redo.pop();selected=-1;draw();save();notice("Cambio rehecho.")};
