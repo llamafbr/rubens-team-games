@@ -16,21 +16,29 @@ test("Las 17 categorías suman 1.500 nuevos objetos",()=>{
  let data=vm.runInNewContext(m[1],{});
  assert.equal(data.length,17);assert.equal(data.reduce((n,x)=>n+x[1],0),1500);
 });
-test("Los 25 lugares y encargos son accesibles desde los dos editores",()=>{
- const f=html.indexOf("function villaFallbackStudio(){");
- const v=html.indexOf("var villaVillage=[");
- const c=html.indexOf("var villaContracts=[");
- assert(v>0&&c>0&&v<f&&c<f);
- let vp=html.slice(v,html.indexOf("];",v)+2).replace(/^var villaVillage=/,"");
- let cp=html.slice(c,html.indexOf("];",c)+2).replace(/^var villaContracts=/,"");
- assert.equal(vm.runInNewContext(vp,{}).length,25);
- assert.equal(vm.runInNewContext(cp,{}).length,8);
+test("La agencia incluye 16 vecinos con encargos originales",()=>{
+ let p=html.indexOf("var villaAgencyClients=[");
+ assert(p>0);
+ let literal=html.slice(p,html.indexOf("];",p)+2).replace(/^var villaAgencyClients=/,"");
+ let data=vm.runInNewContext(literal,{});
+ assert.equal(data.length,16);
+ assert.equal(new Set(data.map(x=>x.id)).size,16);
+ data.forEach(c=>{assert(c.name&&c.room&&c.theme&&c.fee>0&&c.budget>0&&c.need>=5)});
 });
-test("El editor de respaldo incluye las herramientas clave",()=>{
- ["lite-floor","lite-town","lite-contracts","lite-climate","lite-import-file","lite-canvas"].forEach(x=>assert(html.includes(x),x));
- assert(html.includes("liteIllustrate("));
+test("Solo hay un editor 3D: retirado el fallback 2D",()=>{
+ assert(!html.includes("function villaFallbackStudio("));
+ assert(!html.includes('lite-town'));
+ assert(html.includes('getContext("webgl2"'));
+ assert(html.includes('function villaAgencyEditorUI(){'));
+ assert(html.includes('if(re==="agency")return villaAgencyEditorUI()'));
 });
-test("El editor 3D contiene escenas dinámicas y construcción",()=>{
+test("La agencia conserva casas por cliente, progreso, pagos y portafolio",()=>{
+ ["villaAgencyHouseKey(","villaAgencyOpenHouse(","villaAgencyAccept(","villaAgencyStatus(","villaAgencyDeliver(",
+ "villaAgencyPortfolio(","villaAgencyCompany(","villaAgencySave(","villaAgencyOffice("].forEach(x=>assert(html.includes(x),x));
+ assert(html.includes('agency-client-'));
+ assert(html.includes("villaAgencyCompany().completed")||html.includes("company.completed.push(id)"));
+});
+test("El editor 3D conserva muebles, materiales y construcción",()=>{
  ["villaArtFinish(","villaWireLive(","villaAnimateInteriors(","villaConstructionMenu(","villaResidentFindPath(","villaVillageMap("].forEach(x=>assert(html.includes(x),x));
 });
 test("La página oficial conserva los enlaces de juego y descarga",()=>{
