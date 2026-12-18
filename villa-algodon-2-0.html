@@ -5840,14 +5840,20 @@ var villaCategories=[["Dormitorios",120,1,["Cama dosel","Cama nube","Cama coraz�
 var villaCollections=["Strawberry Dreams","Cotton Candy","Moonlight","Cherry Blossom","Princess Palace","Cozy Autumn","Sweet Bakery","Ocean Paradise","Dream Gamer","Magical Forest","Vintage Café","Winter Wonderland","Pink Luxury","Dark Cute","Honey Bear","Rainbow Land","Butterfly Garden","Little Farm","Tokyo Apartment","Vanilla Minimal","Peach Sunset","Cloud Kingdom","Retro Arcade","Fairy Cottage","Royal Tea Party"],villaMods=["de bordes festoneados","con pies ornamentados","de relieve floral","de volúmenes ondulados","con doble ribete","de estructura elevada","con arcos tallados","de marco trenzado","con silueta asimétrica","con estrellas incrustadas","de talla japonesa","con lazos escultóricos","de remates nacarados","con perfiles geométricos"];
 var villaRooms=villaCategories.map(c=>c[0]),villaRoom="",villaCol="",villaPageSize=84;
 var villaBase=ot.length;
-for(var vcat=0;vcat<villaCategories.length;vcat++){var vdata=villaCategories[vcat];for(var vi2=0;vi2<vdata[1];vi2++){
- var vs=vi2%10,vm=Math.floor(vi2/10),vid=ot.length;
- var vk=vcat===11?"wall":vcat===12||vcat===13||vcat===15||vcat===16?"small":vcat===1&&vs===9?"rug":"floor";
- var top=(vcat===2||vcat===4&&(vs<5||vs===8)||vcat===6&&(vs===0||vs===5)||vcat===7&&(vs===0||vs===5)||vcat===8&&vs===4)?.88:undefined;
- var vcname=villaCollections[(vs*5+vcat*3+vm)%25];
- ot.push({id:vid,name:vdata[3][vs]+" · "+villaMods[vm]+(vcat===7&&vs===6?" (oficina)":""),room:vdata[0],collection:vcname,cat:vdata[2],kind:vk,top:top,color:[16760851,15266811,13356027,16182427,14953454,16774107,11714273,15380426,15962454,14657098,12435647,16297686,16747317,13746929][(vs+vcat+vm)%14],fam:vcat,sub:vs,mod:vm,size:[1.6,1.2,1.8],villaMeasured:false,interactive:vcat===10||vcat===14})
-}}
-for(var vo=0;vo<villaBase;vo++)if(!ot[vo].room){var orig=ot[vo];orig.room=orig.kind==="wall"?"Decoración de paredes":orig.cat===1?"Dormitorios":orig.cat===2?"Comedores":orig.cat===7?"Plantas y flores":orig.cat===5?"Iluminación":orig.cat===8?"Electrodomésticos":"Salones"}
+for(let vcat=0;vcat<villaCategories.length;vcat++){
+ const vdata=villaCategories[vcat];
+ for(let vi2=0;vi2<vdata[1];vi2++){
+  const vs=vi2%10,vm=Math.floor(vi2/10),vid=ot.length;
+  const vk=vcat===11?"wall":vcat===12||vcat===13||vcat===15||vcat===16?"small":vcat===1&&vs===9?"rug":"floor";
+  const top=(vcat===2||vcat===4&&(vs<5||vs===8)||vcat===6&&(vs===0||vs===5)||vcat===7&&(vs===0||vs===5)||vcat===8&&vs===4)?.88:undefined;
+  const vcname=villaCollections[(vs*5+vcat*3+vm)%25];
+  ot.push({id:vid,name:vdata[3][vs]+" · "+villaMods[vm]+(vcat===7&&vs===6?" (oficina)":""),room:vdata[0],collection:vcname,cat:vdata[2],kind:vk,top:top,color:[16760851,15266811,13356027,16182427,14953454,16774107,11714273,15380426,15962454,14657098,12435647,16297686,16747317,13746929][(vs+vcat+vm)%14],fam:vcat,sub:vs,mod:vm,size:[1.6,1.2,1.8],villaMeasured:false,interactive:vcat===10||vcat===14});
+ }
+}
+for(let villaOriginalIndex=0;villaOriginalIndex<villaBase;villaOriginalIndex++){
+ let orig=ot[villaOriginalIndex];
+ if(!orig.room)orig.room=orig.kind==="wall"?"Decoración de paredes":orig.cat===1?"Dormitorios":orig.cat===2?"Comedores":orig.cat===7?"Plantas y flores":orig.cat===5?"Iluminación":orig.cat===8?"Electrodomésticos":"Salones";
+}
 
 /* Modelado paramétrico 2.0: cada ficha recibe un perfil volumétrico y ensambles únicos.
    Los 1.500 modelos ya no dependen de variantes de color para distinguirse. */
