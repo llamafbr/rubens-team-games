@@ -7,7 +7,7 @@ const games = [
     "image": "/media/elmore-game-logo.webp",
     "imageAlt": "Logo de Elmore después del timbre",
     "platforms": "Navegador / Windows / Linux / Steam Deck / macOS",
-    "description": "DESPUÉS DEL TIMBRE · EARLY ACCESS gratuito: navegador 3.22.9 / descargas verificadas 3.22.8 · Anais renovada con Daisy y tamaño infantil, Nicole corregida en las cámaras y Anuario vivo. Siete noches, trece cámaras, ocho animatrónicos y un misterio que empieza cuando firmas tu contrato de vigilante. Investiga a Julián Salcedo y el Proyecto MARGEN mediante siete casos, 27 pruebas ilustradas y 21 escenas de archivo conectadas con las decisiones. La trama da sentido a Gumball, Darwin, Anais, Nicole, Richard y Larry. Conserva los siete recuerdos CRT, seis finales, animaciones cinematográficas y partidas guardadas. Incluye transcripciones y admite locuciones originales autorizadas. Windows, Linux/Steam Deck, macOS y navegador.",
+    "description": "DESPUÉS DEL TIMBRE · EARLY ACCESS gratuito: navegador 3.22.9 / descargas verificadas 3.22.9 · Anais renovada con Daisy y tamaño infantil, Nicole corregida en las cámaras y Anuario vivo. Siete noches, trece cámaras, ocho animatrónicos y un misterio que empieza cuando firmas tu contrato de vigilante. Investiga a Julián Salcedo y el Proyecto MARGEN mediante siete casos, 27 pruebas ilustradas y 21 escenas de archivo conectadas con las decisiones. La trama da sentido a Gumball, Darwin, Anais, Nicole, Richard y Larry. Conserva los siete recuerdos CRT, seis finales, animaciones cinematográficas y partidas guardadas. Incluye transcripciones y admite locuciones originales autorizadas. Windows, Linux/Steam Deck, macOS y navegador.",
     "credit": "Rubén’s Team Games · Juego de fans no oficial inspirado en El asombroso mundo de Gumball.",
     "site": "https://llamafbr.github.io/elmore-despues-del-timbre/?v=anais-nicole-3.22.9",
     "repo": "https://github.com/llamafbr/elmore-despues-del-timbre",
@@ -36,14 +36,14 @@ const games = [
     ],
     "releases": "https://llamafbr.github.io/elmore-despues-del-timbre/#descargas",
     "downloads": [
-      {"label":"Windows (.exe)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.8/Despues-del-Timbre-3.22.8-Windows-x64.exe"},
-      {"label":"Linux / Steam Deck (.AppImage)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.8/Despues-del-Timbre-3.22.8-Linux-x86_64.AppImage"},
-      {"label":"macOS Apple Silicon (.app ZIP)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.8/Despues-del-Timbre-3.22.8-macOS-AppleSilicon.zip"},
-      {"label":"macOS Intel (.app ZIP)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.8/Despues-del-Timbre-3.22.8-macOS-Intel.zip"},
+      {"label":"Windows (.exe)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.9/Despues-del-Timbre-3.22.9-Windows-x64.exe"},
+      {"label":"Linux / Steam Deck (.AppImage)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.9/Despues-del-Timbre-3.22.9-Linux-x86_64.AppImage"},
+      {"label":"macOS Apple Silicon (.app ZIP)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.9/Despues-del-Timbre-3.22.9-macOS-AppleSilicon.zip"},
+      {"label":"macOS Intel (.app ZIP)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.9/Despues-del-Timbre-3.22.9-macOS-Intel.zip"},
       {"label":"DMG universal anterior (3.22.2)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg"},
       {"label":"Jugar en navegador","url":"https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=anais-nicole-3.22.9"},
-      {"label":"ZIP offline (HTML)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.8/Elmore-Early-Access-3.22.8-Juego-offline.zip"},
-      {"label":"ZIP web (para servidores)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.8/Elmore-Early-Access-3.22.8-Web.zip"}
+      {"label":"ZIP offline (HTML)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.9/Elmore-Early-Access-3.22.9-Juego-offline.zip"},
+      {"label":"ZIP web (para servidores)","url":"https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.9/Elmore-Early-Access-3.22.9-Web.zip"}
     ],
     "banner": "/media/elmore-square.webp",
     "cover": "/media/elmore-square.webp"
