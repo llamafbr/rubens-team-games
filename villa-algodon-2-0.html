@@ -639,6 +639,46 @@ section > svg {
 }
 @media(prefers-reduced-motion:reduce){#villa-studio-home *,#villa-studio-home *:before,#villa-studio-home *:after{animation:none!important;transition:none!important}}
 
+
+/* RESTABLECER LAYOUTS: el estilo genérico de section es exclusivo de los diálogos antiguos. */
+#adventure section.va-main{
+ width:min(1260px,100%);max-height:none;overflow:hidden;padding:0;
+ margin-left:auto;margin-right:auto;text-align:left;animation:none;
+}
+#adventure section.va-explore-section{
+ width:min(1260px,100%);max-height:none;overflow:visible;
+ text-align:left;animation:none;
+}
+#villa-studio-home{
+ width:100%;height:100%;max-height:none;overflow:visible;margin:0;
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+ text-align:left;animation:none;
+}
+#villa-lite{
+ width:100vw;height:100dvh;max-height:none;overflow:hidden;
+ padding:0;border:0;border-radius:0;box-shadow:none;text-align:left;animation:none;
+}
+#villa-world-overlay{
+ width:100vw;height:100dvh;max-height:none;overflow:hidden;
+ margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
+ text-align:left;animation:none;
+}
+#villa-audio-widget{
+ width:max-content;height:auto;min-height:0;max-height:none;overflow:visible;
+ border:0;border-radius:0;background:transparent;padding:0;
+ text-align:right;box-shadow:none;animation:none;
+}
+#villa-audio-widget #villa-audio-toggle{
+ min-height:0;padding:7px 13px;font-size:12px;
+ margin:0;border-radius:99px;background:#fff7f9e9;
+ box-shadow:0 3px 9px #99677c40;backdrop-filter:blur(8px);
+}
+#villa-audio-widget #villa-audio-panel:not([hidden]){
+ display:block;position:absolute;bottom:calc(100% + 10px);right:0;
+ width:min(310px,calc(100vw - 20px));max-height:70dvh;overflow:auto;
+ text-align:left;
+}
+
 </style>
 <style>#adventure {
   position: fixed;
