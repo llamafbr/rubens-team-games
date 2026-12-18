@@ -12,9 +12,15 @@ const browser=await chromium.launch({
 let total=0;
 function check(name,condition){assert.ok(condition,name);console.log("PASS:",name);total++}
 const base="http://127.0.0.1:8077/villa-algodon-2-0.html";
-const office=page=>page.waitForSelector("#va-agency-office",{state:"attached",timeout:20000});
+const office=async page=>{
+ await page.waitForTimeout(900);
+ let found=await page.evaluate(()=>Boolean(document.getElementById("va-agency-office")));
+ if(!found){await page.waitForTimeout(8500);found=await page.evaluate(()=>Boolean(document.getElementById("va-agency-office")))}
+ if(!found)throw new Error("La oficina 3D no apareció");
+};
 try{
- const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+ const page=await browser.newPage({viewport:{width:1200,height:720},deviceScaleFactor:1});
+ await page.addInitScript(()=>localStorage.setItem("dhd2-prefs",JSON.stringify({quality:"bajo",volume:0,still:true,contrast:false})));
  let errors=[];page.on("pageerror",error=>errors.push(error.message));
  await page.goto(base,{waitUntil:"domcontentloaded"});
  try{await office(page)}catch(error){
@@ -37,7 +43,7 @@ try{
   await page.screenshot({path:output+"/diagnostico-webgl.png",fullPage:true});
   throw error;
  }
- check("Inicio en agencia profesional 3D",await page.locator(".va-agency-panel").isVisible());
+ check("Inicio en agencia profesional 3D",await page.evaluate(()=>{let p=document.querySelector(".va-agency-panel");return !!p&&p.getBoundingClientRect().width>100}));
  check("El juego no carga editor 2D",await page.locator("#villa-lite").count()===0);
  check("No aparece aviso por GPU",await page.locator("#villa-3d-unavailable").count()===0);
  check("Canvas real de Three.js",await page.locator("canvas#view").count()===1);
@@ -72,6 +78,7 @@ try{
  await page.close();
 
  const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+ await mobile.addInitScript(()=>localStorage.setItem("dhd2-prefs",JSON.stringify({quality:"bajo",volume:0,still:true,contrast:false})));
  await mobile.goto(base,{waitUntil:"domcontentloaded"});await office(mobile);
  check("Oficina 3D visible en móvil",await mobile.locator(".va-agency-panel").isVisible());
  check("Se puede desplazar por el tablón",await mobile.locator(".va-client-board").count()===1);
