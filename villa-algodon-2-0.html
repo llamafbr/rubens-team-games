@@ -1774,6 +1774,22 @@ section > svg {
 @keyframes vaBreathe{to{transform:scale(1.012) translateY(-2px)}}
 @keyframes vaLevitate{to{transform:translateY(-9px) rotate(3deg)}}
 @keyframes vaTwinkle{to{opacity:.25;transform:scale(.88)}}
+
+/* Navegación visible ya en la primera pantalla de escritorio. */
+@media(min-width:1101px){
+ .va-main{min-height:510px}
+ .va-intro{padding:30px 42px}
+ .va-kicker{margin-bottom:10px}
+ .va-title{font-size:clamp(72px,6.1vw,89px);margin:8px 0 15px}
+ .va-description{font-size:15px;line-height:1.5;margin:12px 0 15px}
+ .va-ctas{gap:9px}
+ #adventure .va-ctas button{min-height:45px;padding:10px 16px}
+ .va-savebox{margin-top:13px;padding:10px 14px}
+ .va-visual{min-height:510px}
+ .va-menu-heading{margin-top:25px;margin-bottom:12px}
+ #adventure .va-feature-grid .va-tile{min-height:107px}
+}
+
 @media(max-width:1100px){
  .va-main{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
  .va-intro{padding:27px}.va-title{font-size:clamp(62px,7vw,85px)}
