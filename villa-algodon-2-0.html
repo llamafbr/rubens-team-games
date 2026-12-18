@@ -6845,12 +6845,7 @@ function villaAgencyPortfolio(){
  (cards||'<p>Todavía no has entregado ninguna casa. Acepta tu primer cliente.</p>')+
  f(Jn,"Regresar a la oficina",j,"wide"));
 }
-function villaAgencyOffice(){
- if(we)Yt();
- const company=villaAgencyCompany();
- if(!company.active){j();return}
- villaAgencyOpenHouse(company.active);
-}
+function villaAgencyOffice(){if(we)Yt();gt();j()}
 function villaAgencyBoardHTML(){
  const company=villaAgencyCompany(),n=company.completed.length;
  let jobs=villaAgencyClients.filter(c=>!company.completed.includes(c.id)),done=villaAgencyClients.filter(c=>company.completed.includes(c.id));
@@ -6865,49 +6860,39 @@ function villaAgencyBoardHTML(){
    '<div class="va-client-avatar" aria-hidden="true">'+job.name.charAt(0)+'</div>'+
    '<div class="va-client-details"><b>'+job.name+'</b><small>'+job.species+'</small><strong>'+job.title+'</strong>'+
    '<small>'+job.room+' · '+job.theme+' · Hasta '+job.fee+' botones</small></div>'+
-   f(locked?ka:active?bn:Ga,label,()=>{if(!locked&&!pause)active?villaAgencyOpenHouse(job.id):villaAgencyAccept(job.id);else M(locked?"Completa más casas para desbloquear este cliente":"Tienes un proyecto en curso")},"va-client-cta"+(active?" hot":""))+
+   f(locked?Nc:active?bn:Ga,label,()=>{if(!locked&&!pause)active?villaAgencyOpenHouse(job.id):villaAgencyAccept(job.id);else M(locked?"Completa más casas para desbloquear este cliente":"Tienes un proyecto en curso")},"va-client-cta"+(active?" hot":""))+
    '</div>'
  }).join("")+'</div>'+
  (done.length?'<div class="va-board-heading"><b>Clientes satisfechos</b></div><div class="va-finished-jobs">'+
  done.map(job=>f(Hi,job.name+" · Ver casa",()=>villaAgencyOpenHouse(job.id),"va-finished-client")).join("")+'</div>':"");
 }
 
+
+/* El recibidor de la empresa es una sala 3D real: se renderiza con Three.js detrás del tablón. */
 function j(){
  A();Yt();villaAmbientAudio("Soleado");
- re="home";Ke=Ve=Ue=Z=!1;P=be(gc);Vi(P.list,4);Le();te();o={};
- let last=p("last"),saved=last&&p(last);
- let total=[1,2,3,4,5,6].reduce((count,id)=>count+(p("free"+id)?1:0)+(p("story"+id)?1:0),0);
- const creative=()=>he("free");
- const startFree=run=>{ht("free1",p("free1")||be(gc));run()};
- e.innerHTML=
- '<div id="backVilla">'+f(Rr,"Volver al juego",()=>{window.leaveStudio()},"va-studio-back")+'</div>'+
- '<div id="villa-home-nature" aria-hidden="true"><div class="cloud a"></div><div class="cloud b"></div><div class="butterfly one"></div><div class="butterfly two"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div></div>'+
- '<section id="villa-studio-home" aria-label="Menú del estudio de decoración"><div class="va-studio-panel">'+
- '<div class="va-studio-eyebrow"><span>✿</span> RUBÉN’S TEAM GAMES <i></i> EDICIÓN 2.0</div>'+
- '<div class="va-studio-headline"><span>Villa</span><strong>Algodón</strong><small>MI ESTUDIO DE DISEÑO</small></div>'+
- '<p class="va-studio-lead">Decora, transforma y dale vida a cada rincón de tu pequeño mundo.</p>'+
- '<div class="va-studio-primary">'+
- (saved?f($n,"Continuar mi diseño",()=>ht(last),"va-studio-start","Continuar el último diseño"):"")+
- f(Ic,"Crear mi hogar",creative,"va-studio-create","Elegir una partida de modo creativo")+
- '</div>'+
- '<div class="va-studio-stats"><span>✦ '+total+' diseños guardados</span><span>✿ 25 lugares</span><span>⌂ 4 plantas</span></div>'+
- '<div class="va-studio-section-label">DESCUBRE QUÉ PUEDES HACER</div>'+
- '<div class="va-studio-cards">'+
- villaStudioOption(Ga,"Explorar el pueblo","Mapa vivo · 25 destinos",()=>startFree(villaVillageMap),"va-featured")+
- villaStudioOption(Hi,"Historia y personajes","8 capítulos originales",()=>startFree(villaStoryMenu))+
- villaStudioOption(Ga,"Encargos de diseño","Crea, evalúa y gana XP",()=>startFree(villaDesignerMenu))+
- villaStudioOption(Lc,"Construir y decorar","Paredes, pisos y terrazas",()=>startFree(villaConstructionMenu))+
- villaStudioOption(Wi,"Vida cotidiana con Miel","Jugar, pasear y descansar",()=>startFree(villaLivingMenu))+
- villaStudioOption(Pr,"Fotografía y recuerdos","Captura tus mejores diseños",()=>startFree(villaPhotoStudio))+
- '</div>'+
- '<div class="va-studio-bottom">'+
- f(Hi,"Mis diseños",et,"va-studio-link")+
- f(kr,"Ajustes",Me,"va-studio-link")+
- f(Cc,"Créditos",()=>w("Villa Algodón",b+'<p>Un mundo original de Rubén’S Team Games con Miel, la osita repostera.</p><p>Diseño procedural en Three.js, sonido original y editor alternativo 2D.</p>'),"va-studio-link")+
- '</div>'+
- '</div><div class="va-studio-tagline" aria-hidden="true"><span>UN MUNDO POR IMAGINAR</span><strong>Cada rincón tiene una historia.</strong></div></section>';
+ re="home";Ke=Ve=Ue=Z=false;P=be(gc);Vi(P.list,4);Le();te();o={};
+ const state=villaAgencyCompany(),active=villaAgencyClient(state.active);
+ e.innerHTML='<section id="va-agency-office" aria-label="Oficina de interiorismo Cotton and Co">'+
+ '<div class="va-agency-panel">'+
+ '<div class="va-agency-kicker">RUBÉN’S TEAM GAMES · VILLA ALGODÓN 3D</div>'+
+ '<div class="va-agency-brand"><span>Cotton <i>&</i> Co.</span><small>AGENCIA DE INTERIORISMO</small></div>'+
+ '<p class="va-agency-lead">Trabajas como diseñador de casas para los vecinos de Villa Algodón. Escucha sus peticiones, decora su casa en 3D y gana prestigio con cada entrega.</p>'+
+ '<div class="va-agency-rank"><span>✦ '+villaAgencyTier()+'</span><span>'+state.xp+' XP · '+state.reputation+' reputación</span></div>'+
+ (active?'<div class="va-agency-current"><div><b>EN TU MESA DE TRABAJO</b><strong>'+active.name+' · '+active.title+'</strong></div>'+
+ f($n,"Seguir diseñando",()=>villaAgencyOpenHouse(active.id),"va-current-button hot")+
+ f(Jn,"Guardar y aparcar encargo",()=>{state.active=null;villaAgencySave();j()},"va-pause-button")+'</div>':"")+
+ villaAgencyBoardHTML()+
+ '<div class="va-agency-footer">'+
+ f(Hi,"Portafolio y clientes",villaAgencyPortfolio,"va-footer-button")+
+ f(kr,"Opciones 3D",Me,"va-footer-button")+
+ f(Gi,"Diseños anteriores",()=>he("free"),"va-footer-button")+
+ '</div></div>'+
+ '<div class="va-agency-showcase" aria-hidden="true"><div class="va-3d-mark">SALA DE MUESTRA · 3D</div>'+
+ '<div class="va-showcase-caption"><small>TU PROPIO ESTUDIO</small><strong>Cada hogar cuenta una historia.</strong>'+
+ '<span>Diseña de verdad: muebles 3D, colores, materiales, cámara y habitaciones.</span></div></div></section>';
 }
-function he(E){w(E==="free"?"Modo creativo":"Nueva partida",[1,2,3,4,5,6].map(U=>{let Q=E+U,ae=p(Q);return f(ae?Xa:Ic,"Dise\xF1o "+U+" \xB7 "+(ae?ae.list.length+" objetos"+(ae.stars?" \xB7 "+ae.stars+" \u2605":""):"Libre"),()=>ae?w("Dise\xF1o "+U,f($n,"Continuar",()=>ht(Q),"hot")+f(Kn,"Reiniciar",()=>w("\xBFBorrar este dise\xF1o?",f(bn,"S\xED, empezar de cero",()=>ze(Q),"hot")))):ze(Q),"wide")}).join(""))}let fe={name:"Miel",title:"Una casita de fresas y lazos",wishes:[[0,40],[6,41],[5,12,16],[3,4,20,21,23,39]],labels:["Una cama acogedora","Una mesa para el t\xE9","Fresas o manzanas","Asientos para visitas"]};function ze(E){E.startsWith("free")?ht(E,be(gc)):w("\xA1Hola! Soy Miel",b+"<p>Acabas de llegar a la agencia de Villa Algod\xF3n y ya tengo tu primer encargo. \xBFMe ayudas a preparar mi casita para merendar con mis amigas?</p>"+f(Wi,"Aceptar encargo",()=>{ht(E,be([[8,2.88,-3.61],[33,1.29,-.33],[19,-2.8,.51],[14,2.84,-3.89],[32,2.92,2.12]])),Ht()},"hot"))}function ht(E,U=p(E)){A(),xt=E,re=E.startsWith("free")?"free":"story",P=U;if(!P.clockVersion){if(P.day<=2)P.day=[6,4,3][P.day]??3;P.clockVersion=2}
+function he(E){w(E==="free"?"Modo creativo":"Nueva partida",[1,2,3,4,5,6].map(U=>{let Q=E+U,ae=p(Q);return f(ae?Xa:Ic,"Dise\xF1o "+U+" \xB7 "+(ae?ae.list.length+" objetos"+(ae.stars?" \xB7 "+ae.stars+" \u2605":""):"Libre"),()=>ae?w("Dise\xF1o "+U,f($n,"Continuar",()=>ht(Q),"hot")+f(Kn,"Reiniciar",()=>w("\xBFBorrar este dise\xF1o?",f(bn,"S\xED, empezar de cero",()=>ze(Q),"hot")))):ze(Q),"wide")}).join(""))}let fe={name:"Miel",title:"Una casita de fresas y lazos",wishes:[[0,40],[6,41],[5,12,16],[3,4,20,21,23,39]],labels:["Una cama acogedora","Una mesa para el t\xE9","Fresas o manzanas","Asientos para visitas"]};function ze(E){E.startsWith("free")?ht(E,be(gc)):w("\xA1Hola! Soy Miel",b+"<p>Acabas de llegar a la agencia de Villa Algod\xF3n y ya tengo tu primer encargo. \xBFMe ayudas a preparar mi casita para merendar con mis amigas?</p>"+f(Wi,"Aceptar encargo",()=>{ht(E,be([[8,2.88,-3.61],[33,1.29,-.33],[19,-2.8,.51],[14,2.84,-3.89],[32,2.92,2.12]])),Ht()},"hot"))}function ht(E,U=p(E)){A(),xt=E,re=E.startsWith("agency-client-")?"agency":E.startsWith("free")?"free":"story",P=U;if(!P.clockVersion){if(P.day<=2)P.day=[6,4,3][P.day]??3;P.clockVersion=2}
 villaEnsureFloors(),villaEnsureUids(P.list),villaZoneSync(),Vi(P.list,P.n),Y=[],ne=[],xe=-1,we=Ue=Ve=Ke=!1,Ie=innerHeight<550,me=0,le="",Le(),te(),v(),gt()}function gt(E=!1){villaSyncFloor();villaZoneSync();if(n("adventure").hidden&&re!=="home"&&!we&&h(xt,P)){h("last",xt);if(E){M("Diseño guardado");villaRecordSnapshot(xt,P)}}}function rt(){return fe.wishes.map(E=>P.list.some(U=>E.includes(ot[U.id].base??U.id)))}function Ht(){w(fe.title,b+"<p>Me encantan los colores suaves. Quiero una cama para la siesta y un rinc\xF3n para tomar el t\xE9.</p>"+rt().map((E,U)=>f(E?bn:Nc,fe.labels[U],()=>{A(),me=10+U,le="",Ie=!1,v()},"wide "+(E?"active":""))).join("")+"<p>Elige una pista, toca un mueble y arr\xE1stralo. Confirma la posici\xF3n con el bot\xF3n verde.</p>")}function nn(E){E!==We()&&(Y.push(E),Y.length>100&&Y.shift(),ne=[],gt())}function Yt(){we&&(P=JSON.parse(it),we=!1,de()),xe=-1,Oe&&Pe(),K=!0}function Mi(E,U){Yt(),E.length&&(U.push(We()),P=JSON.parse(E.pop()),villaEnsureUids(P.list),te()),v()}function rn(E){let U=We();if(E(),villaRelocateSupports(JSON.parse(U).list,P.list),!Vi(P.list,P.n))return P=JSON.parse(U),M("No hay espacio suficiente");nn(U),te(),Pe(),v()}function Ki(){return Vi(P.list,P.n)}function ei(){let E=Ki();return de(),Pe(E,!0),n("ok")&&(n("ok").style.background=E?"#49bc92":"#ea5771"),E}function Fr(){if(we){villaRelocateSupports(JSON.parse(it).list,P.list);if(!Ki())return M("Busca una posici\xF3n libre dentro de la habitaci\xF3n");we=!1,nn(it),villaSfx([9,8].includes(ot[P.list[xe].id]?.fam)?"plant":ot[P.list[xe].id]?.fam===10?"light":"wood"),xe=-1,de(),Pe(),v(),m()}}function wn(E,U){villaExactSize(E);Yt(),it=We();let Q=U?ge(U):_c([[E,0,0]])[0];Q.uid=villaNewUid();delete Q.parentUid;xe=P.list.push(Q)-1,we=!0;let ae=[];for(let De=-P.n;De<=P.n;De+=.25)for(let je=-P.n;je<=P.n;je+=.25)ae.push([De,je]);if(ae.sort(([De,je],[mt,kt])=>De*De+je*je-mt*mt-kt*kt),ot[E].kind==="small")for(let De of P.list)ot[De.id].top&&ae.unshift([De.x,De.z]);for(let[De,je]of ae)if(Q.x=De,Q.z=je,Ha(Q,P.list,P.n))break;v(),ei()}function Or(){if(oe()){if(we){Yt(),v();return}rn(()=>{P.list.splice(xe,1),xe=-1})}}function bi(E){if(!oe())return;let U=oe(),Q=()=>U.r=ot[U.id].kind==="wall"?90-U.r:(U.r+E)%360;we?(Q(),ei()):rn(Q)}
 /* Efectos de sonido originales y ambiente: síntesis WebAudio, sin muestras externas.
    Se activan exclusivamente tras una interacción real del jugador. */
