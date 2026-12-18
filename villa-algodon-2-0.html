@@ -6598,9 +6598,15 @@ function villaAgencyHouse(id){
  let state=p(villaAgencyHouseKey(id));
  if(state&&hs(state))return state;
  let house=be([]);
- house.n=4;house.day=3;
- house.wall=c.accent;house.floor="#debea2";
+ house.n=c.unlock>=6?7:c.unlock>=3?6:c.unlock>=1?5:4;
+ house.day=c.theme==="Moonlight"?5:c.theme==="Cozy Autumn"?4:3;
+ house.wall=c.accent;
+ house.floor=c.room==="Jardines y exteriores"?"#bad7aa":c.theme==="Ocean Paradise"?"#bdd9d9":c.theme==="Vanilla Minimal"?"#e9ddca":"#debea2";
  house.weather="Soleado";house.season="Primavera";
+ house.structure={wallBack:true,wallLeft:true,features:[
+  {type:"Ventana",side:"Fondo",offset:0,open:false},
+  ...(c.room==="Jardines y exteriores"?[{type:"Terraza",side:"Fondo",offset:0,open:false}]:[])
+ ]};
  house.houseClient=id;house.projectName=c.title;
  return house;
 }
