@@ -6771,7 +6771,7 @@ function villaAgencyRefreshVisitor(){
  R.add(villaAgencyVisitor);villaAgencyVisitorMood=0;K=true;
 }
 function villaAgencyVisitorTick(now){
- if(!villaAgencyVisitor||re!=="agency"||n("adventure").hidden===false||now-villaAgencyVisitorLast<55)return;
+ if(!villaAgencyVisitor||re!=="agency"||d.still||n("adventure").hidden===false||now-villaAgencyVisitorLast<70)return;
  villaAgencyVisitorLast=now;
  let wave=Math.sin(now*.0018),joy=Date.now()<villaAgencyVisitorMood?1:0;
  villaAgencyVisitor.position.y=.019*Math.sin(now*.004)+(joy?.13*Math.abs(Math.sin(now*.012)):0);
