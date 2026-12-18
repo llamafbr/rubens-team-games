@@ -12,7 +12,7 @@ const browser=await chromium.launch({
 let total=0;
 function check(name,condition){assert.ok(condition,name);console.log("PASS:",name);total++}
 const base="http://127.0.0.1:8077/villa-algodon-2-0.html";
-const office=page=>page.waitForSelector("#va-agency-office",{timeout:30000});
+const office=page=>page.waitForSelector("#va-agency-office",{timeout:15000});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
  let errors=[];page.on("pageerror",error=>errors.push(error.message));
@@ -20,7 +20,7 @@ try{
  try{await office(page)}catch(error){
   console.log("BOOT DIAGNOSTIC",JSON.stringify(await page.evaluate(()=>({
    hasOffice:!!document.querySelector("#va-agency-office"),
-   no3d:document.querySelector("#villa-3d-unavailable")?.innerText?.().slice(0,600)||null,
+   no3d:document.querySelector("#villa-3d-unavailable")?.innerText?.slice(0,600)||null,
    visible:document.body.innerText.slice(0,600),
    context:!!document.createElement("canvas").getContext("webgl2"),
    canvas:!!document.querySelector("#view"),
