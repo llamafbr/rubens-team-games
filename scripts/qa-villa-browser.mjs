@@ -74,6 +74,22 @@ try{
  await page.getByRole("button",{name:"Evaluar y entregar"}).click();
  check("La evaluación lee los muebles reales",await page.locator("#dialog").innerText().then(x=>x.includes("Gasto estimado:")));
  await page.getByRole("button",{name:/Cerrar/i}).last().click();
+ // Completar un encargo real usando muebles modelados en la escena 3D.
+ for(let i=2;i<=5;i++){
+  await page.locator("#list .item").first().click();
+  await page.waitForSelector("#tools",{timeout:8000});
+  await page.getByRole("button",{name:"Confirmar"}).click();
+  check("Mueble 3D colocado "+i+"/5",await page.locator(".va-editor-progress").innerText().then(x=>x.includes(i+" / 5")));
+ }
+ await page.getByRole("button",{name:"Evaluar y entregar"}).click();
+ check("Proyecto de cinco muebles habilitado para cobrar",await page.getByRole("button",{name:/Entregar casa y cobrar/i}).count()===1);
+ await page.getByRole("button",{name:/Entregar casa y cobrar/i}).click();
+ check("La empresa abona el proyecto",await page.locator("#dialog").innerText().then(x=>x.includes("Honorarios:")));
+ await page.getByRole("button",{name:/Volver a mi agencia/i}).click();
+ await office(page);
+ check("Una casa entregada registrada",await page.locator(".va-job-summary strong").first().innerText().then(x=>x==="1"));
+ await page.reload({waitUntil:"domcontentloaded"});await office(page);
+ check("El progreso laboral persiste al reiniciar",await page.locator(".va-job-summary strong").first().innerText().then(x=>x==="1"));
  check("Sin errores de ejecución",errors.length===0);
  await page.close();
 
