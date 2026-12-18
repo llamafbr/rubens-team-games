@@ -1,0 +1,36 @@
+name: Villa Algodon - navegador y capturas
+on:
+  push:
+    paths:
+      - "villa-algodon-2-0.html"
+      - "scripts/qa-villa-browser.mjs"
+      - ".github/workflows/qa-villa-browser.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Preparar navegador
+        run: |
+          npm install --no-save playwright-core
+          which google-chrome
+      - name: Probar portada, 25 lugares, capítulos y móvil
+        shell: bash
+        run: |
+          python3 -m http.server 8077 --bind 127.0.0.1 > /tmp/villa-http.log 2>&1 &
+          sleep 2
+          CHROME_BIN="$(command -v google-chrome)" node scripts/qa-villa-browser.mjs
+      - name: Guardar capturas visuales
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: villa-menu-qa-screenshots
+          path: qa-screenshots/
+          if-no-files-found: warn
