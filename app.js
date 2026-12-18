@@ -125,3 +125,36 @@ for (const image of grid.querySelectorAll('img')) {
   if (image.complete && !image.naturalWidth) showFallback();
   image.addEventListener('error', showFallback, { once: true });
 }
+
+/* Activate the verified 3.22.9 desktop downloads only after GitHub has all six files.
+   Existing direct links remain functional if the release is missing or the API is unavailable. */
+(async function syncElmoreRelease(){
+  const repo='llamafbr/elmore-despues-del-timbre', next='3.22.9', old='3.22.8';
+  const base='https://github.com/'+repo+'/releases/download/v';
+  const names=[
+    'Despues-del-Timbre-'+next+'-Windows-x64.exe',
+    'Despues-del-Timbre-'+next+'-Linux-x86_64.AppImage',
+    'Despues-del-Timbre-'+next+'-macOS-AppleSilicon.zip',
+    'Despues-del-Timbre-'+next+'-macOS-Intel.zip',
+    'Elmore-Early-Access-'+next+'-Juego-offline.zip',
+    'Elmore-Early-Access-'+next+'-Web.zip'
+  ];
+  try{
+    const response=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/v'+next);
+    if(!response.ok)return;
+    const release=await response.json();
+    if(release.draft||release.tag_name!=='v'+next||!names.every(name=>release.assets?.some(a=>a.name===name&&a.state==='uploaded'&&a.size>0&&a.browser_download_url===base+next+'/'+name)))return;
+    const upgrade=url=>typeof url==='string'&&url.startsWith(base+old+'/')?url.replaceAll(old,next):url;
+    for(const a of document.querySelectorAll('a[href]')){
+      const url=a.getAttribute('href'),upgraded=upgrade(url);
+      if(url!==upgraded)a.setAttribute('href',upgraded);
+    }
+    const game=gamesById.get('elmore-despues-del-timbre');
+    if(game){
+      game.downloads?.forEach(item=>{item.url=upgrade(item.url);});
+      game.description=game.description.replace('descargas verificadas '+old,'descargas verificadas '+next);
+    }
+    const note=document.querySelector('#game-elmore-despues-del-timbre .native-download-note');
+    if(note)note.textContent=note.textContent.replace('descargas verificadas '+old,'descargas verificadas '+next);
+  }catch{/* Preserve the last verified links. */}
+})();
