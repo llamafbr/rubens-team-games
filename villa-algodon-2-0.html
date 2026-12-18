@@ -845,6 +845,15 @@ section > svg {
 }
 @media(prefers-reduced-motion:reduce){#va-agency-office *,.va-editor-header *{animation:none!important;transition:none!important}}
 
+
+/* COTTON & CO 3D: barra de edición por encima del catálogo, sin interceptar Confirmar. */
+#ui #tools {position:absolute;bottom:245px;z-index:45;left:50%;transform:translateX(-50%);pointer-events:auto;
+ max-width:calc(100vw - 120px);flex-wrap:wrap;border:2px solid #fff9f0;border-radius:26px;
+ background:#fffaf4f5;box-shadow:0 6px 22px #65475b55}
+#ui #tools button,#ui #tools #ok{pointer-events:auto}
+#ui #catalog.va-agency-catalog{z-index:10}
+@media (max-width:850px){#ui #tools{bottom:220px;max-width:83vw;gap:3px}}
+@media (max-height:590px) and (orientation:landscape){#ui #tools{bottom:183px;max-width:83vw}}
 </style>
 <style>#adventure {
   position: fixed;
