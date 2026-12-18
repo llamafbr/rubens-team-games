@@ -1,0 +1,76 @@
+name: Actualizar catálogo con Elmore 3.23.1 verificado
+on:
+  push:
+    branches: [publicar-elmore-3-23-1]
+    paths: ['.github/workflows/publicar-elmore-3-23-1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+  pages: write
+concurrency:
+  group: elmore-catalogo-3231
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - name: Confirmar lanzamiento público y navegador de la misma versión
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 50); do
+            if curl -fsSL --max-time 20 https://api.github.com/repos/llamafbr/elmore-despues-del-timbre/releases/tags/v3.23.1 -o /tmp/elmore-release.json && \
+              python -c 'import json; d=json.load(open("/tmp/elmore-release.json")); a={v["name"] for v in d["assets"] if v["size"]>0 and v["state"]=="uploaded"}; assert not d["draft"] and d["tag_name"]=="v3.23.1" and a=={"Despues-del-Timbre-3.23.1-Windows-x64.exe","Despues-del-Timbre-3.23.1-Linux-x86_64.AppImage","Despues-del-Timbre-3.23.1-macOS-Intel.zip","Despues-del-Timbre-3.23.1-macOS-AppleSilicon.zip","Elmore-Early-Access-3.23.1-Juego-offline.zip","Elmore-Early-Access-3.23.1-Web.zip"}' && \
+              curl -fsSL --max-time 20 "https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=cinematicas-3.23.1&verify=$i" -o /tmp/elmore-game.html && \
+              grep -q 'Early Access 3.23.1' /tmp/elmore-game.html && grep -q 'relevo-final-normal.webp' /tmp/elmore-game.html; then
+              echo 'OK: lanzamiento y navegador disponibles'
+              exit 0
+            fi
+            sleep 20
+          done
+          echo 'La nueva versión no está disponible todavía; se conserva el catálogo estable.'
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Actualizar solo la ficha de Elmore y añadir su noticia
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("index.html")
+          s=p.read_text(encoding="utf-8")
+          a=s.index('<article id="game-elmore-despues-del-timbre"')
+          b=s.index("</article>",a)+len("</article>")
+          block=s[a:b]
+          assert "3.23.0" in block
+          block=block.replace("3.23.0","3.23.1").replace("finales-3.23.1","cinematicas-3.23.1")
+          block=block.replace("Seis finales ampliados con 42 escenas y 21 interacciones.","Diez nuevas cinemáticas, textos narrativos ampliados y retrato exclusivo del nuevo vigilante. Se mantienen los seis finales, 42 escenas y 21 interacciones.")
+          s=s[:a]+block+s[b:]
+          marker='<div class="news-grid">'
+          assert s.count(marker)==1
+          news='<article><span>DESPUÉS DEL TIMBRE · 18 DE DICIEMBRE DE 2026</span><h3>Early Access 3.23.1 · Cinemáticas</h3><p>Diez imágenes inéditas: seis para los finales y cuatro para las noches de la campaña. Más información para comprender la historia y sus consecuencias, un retrato exclusivo del nuevo vigilante y conservación de todas las decisiones originales.</p><a href="https://llamafbr.github.io/elmore-despues-del-timbre/?v=cinematicas-3.23.1#version">Ver actualización y descargas</a></article>'
+          s=s.replace(marker,marker+"\n"+news,1)
+          s=s.replace("/games.js?v=elmore-3-23-0","/games.js?v=elmore-3-23-1")
+          p.write_text(s,encoding="utf-8")
+          p=Path("games.js")
+          d=p.read_text(encoding="utf-8")
+          assert "Early Access 3.23.0: Seis finales ampliados" in d
+          d=d.replace("3.23.0","3.23.1").replace("finales-3.23.1","cinematicas-3.23.1")
+          d=d.replace("Seis finales ampliados con 42 escenas y 21 interacciones.","Diez nuevas cinemáticas, textos narrativos ampliados y retrato del nuevo vigilante. Se mantienen los seis finales, 42 escenas y 21 interacciones.")
+          p.write_text(d,encoding="utf-8")
+          PY
+          node --check games.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html games.js
+          git commit -m "Actualiza Después del Timbre 3.23.1 y conserva el catálogo del estudio"
+          git push origin HEAD:main
+      - name: Desplegar el catálogo mediante la configuración existente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Pages requiere su mecanismo de despliegue habitual."
+          gh workflow run deploy-ovh.yml --repo "$GITHUB_REPOSITORY" --ref main
