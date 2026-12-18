@@ -20,6 +20,12 @@ try{
  try{await office(page)}catch(error){
   console.log("BOOT DIAGNOSTIC",JSON.stringify(await page.evaluate(()=>({
    hasOffice:!!document.querySelector("#va-agency-office"),
+   officeStyles:(()=>{let el=document.querySelector("#va-agency-office");if(!el)return null;
+    let r=el.getBoundingClientRect(),c=getComputedStyle(el),u=el.parentElement;return{
+      rect:{x:r.x,y:r.y,w:r.width,h:r.height},display:c.display,visibility:c.visibility,opacity:c.opacity,
+      parent:u?.id,parentDisplay:u?getComputedStyle(u).display:null,parentVisibility:u?getComputedStyle(u).visibility:null,
+      html:el.outerHTML.slice(0,200),hidden:el.hidden
+    }})(),
    no3d:document.querySelector("#villa-3d-unavailable")?.innerText?.slice(0,600)||null,
    visible:document.body.innerText.slice(0,600),
    context:!!document.createElement("canvas").getContext("webgl2"),
