@@ -6682,6 +6682,196 @@ window.openStudio=()=>{if(gd){_d();window.villaStudioNavigate?.();return}let n=E
 function villaStudioOption(icon,title,subtitle,handler,kind=""){
  return f(icon,title+'<small>'+subtitle+'</small>',handler,"va-studio-option "+kind,title);
 }
+
+/* VILLA ALGODÓN 3D · COTTON & CO — AGENCIA DE INTERIORISMO.
+   Cada encargo ocupa una casa 3D independiente. Las partidas anteriores no se modifican. */
+var villaAgencyClients=[
+ {id:"miel",name:"Miel",species:"Osita repostera",title:"Un hogar donde invitar a merendar",room:"Comedores",theme:"Strawberry Dreams",accent:"#f6a4b8",budget:510,need:5,fee:290,unlock:0,story:"Quiero una mesa con encanto, asientos para mis amigas y un detalle que recuerde a las fresas.",review:"¡Ahora sí puedo organizar nuestras meriendas!"},
+ {id:"lila",name:"Lila",species:"Coneja lectora",title:"Mi rincón de lectura",room:"Salones",theme:"Vanilla Minimal",accent:"#d3beab",budget:480,need:5,fee:315,unlock:0,story:"Me gusta leer junto a una ventana. Quiero un salón con sitio para libros y una luz cálida.",review:"¡Qué gusto leer en un sitio tan acogedor!"},
+ {id:"coco",name:"Coco",species:"Perrito aventurero",title:"Un dormitorio de explorador",room:"Dormitorios",theme:"Magical Forest",accent:"#a2bf96",budget:550,need:5,fee:335,unlock:0,story:"Después de mis excursiones me apetece descansar en una habitación inspirada en la naturaleza.",review:"¡Parece que estoy durmiendo en el bosque!"},
+ {id:"nube",name:"Nube",species:"Gatita soñadora",title:"Vivir entre las nubes",room:"Dormitorios",theme:"Cloud Kingdom",accent:"#c6d9eb",budget:610,need:6,fee:360,unlock:1,story:"Sueño con una habitación luminosa, suave y tranquila, casi como si estuviera flotando.",review:"Me dormiría aquí todas las tardes."},
+ {id:"teo",name:"Teo",species:"Mapache cocinero",title:"Cocina para inventar recetas",room:"Cocinas",theme:"Sweet Bakery",accent:"#e2b488",budget:670,need:6,fee:405,unlock:1,story:"Mi cocina necesita espacio para preparar tartas, guardar ingredientes y compartir recetas.",review:"¡Aquí voy a preparar mis mejores postres!"},
+ {id:"iris",name:"Iris",species:"Ovejita artista",title:"Un estudio con imaginación",room:"Escritorios y oficinas",theme:"Cherry Blossom",accent:"#e8a9c5",budget:635,need:6,fee:415,unlock:2,story:"Pinto cuadros y dibujo por las noches. Quiero un lugar cómodo para trabajar y crear.",review:"La inspiración ya no me faltará nunca."},
+ {id:"tilo",name:"Tilo",species:"Zorro músico",title:"Salón para noches de jazz",room:"Salones",theme:"Vintage Café",accent:"#c99379",budget:710,need:7,fee:445,unlock:2,story:"Me encantan los objetos retro, las luces tenues y recibir a mis amigos para escuchar música.",review:"¡Es el salón que siempre imaginé!"},
+ {id:"alma",name:"Alma",species:"Eriza jardinera",title:"Jardín para respirar",room:"Jardines y exteriores",theme:"Butterfly Garden",accent:"#92c29e",budget:720,need:7,fee:470,unlock:3,story:"Deseo un jardín lleno de plantas y rincones donde descansar sin salir de casa.",review:"¡Hasta las mariposas se querrán quedar!"},
+ {id:"pipo",name:"Pipo",species:"Panda gamer",title:"Habitación para jugar",room:"Habitaciones gaming",theme:"Dream Gamer",accent:"#9794c8",budget:765,need:7,fee:480,unlock:3,story:"Me gustaría jugar y transmitir mis partidas en una habitación cómoda y con mucha personalidad.",review:"¡He conseguido mi setup soñado!"},
+ {id:"duna",name:"Duna",species:"Perrita viajera",title:"Apartamento junto al mar",room:"Comedores",theme:"Ocean Paradise",accent:"#8ac1cd",budget:780,need:7,fee:515,unlock:4,story:"Quiero recordar el mar cada día, con tonos azules, materiales naturales y una mesa para compartir.",review:"Aquí se escucha el mar incluso con las ventanas cerradas."},
+ {id:"bruna",name:"Bruna",species:"Ardilla artesana",title:"Taller de manualidades",room:"Escritorios y oficinas",theme:"Cozy Autumn",accent:"#be9b75",budget:810,need:8,fee:540,unlock:4,story:"Hago regalos a mano y necesito un lugar para trabajar, ordenar mis materiales y atender a los vecinos.",review:"¡Cada cosa tiene su lugar y aún queda sitio para crear!"},
+ {id:"sol",name:"Sol",species:"Conejita alegre",title:"Un cuarto de juegos",room:"Habitaciones infantiles",theme:"Rainbow Land",accent:"#efc16b",budget:830,need:8,fee:565,unlock:5,story:"Mis hermanos pequeños vienen a menudo. Quiero un espacio alegre donde puedan jugar con seguridad.",review:"¡Mis hermanos no quieren marcharse de aquí!"},
+ {id:"oliver",name:"Oliver",species:"Gato elegante",title:"Un salón con clase",room:"Salones",theme:"Pink Luxury",accent:"#d7a8b8",budget:920,need:8,fee:600,unlock:5,story:"He comprado una casa antigua. Me encantaría devolverle una elegancia cálida sin hacerla fría.",review:"¡Qué casa más sofisticada y a la vez acogedora!"},
+ {id:"aurora",name:"Aurora",species:"Mariposa viajera",title:"Dormitorio entre estrellas",room:"Dormitorios",theme:"Moonlight",accent:"#9a98c3",budget:970,need:9,fee:625,unlock:6,story:"Trabajo de noche y sueño con un dormitorio sereno inspirado en un cielo estrellado.",review:"¡Es el refugio perfecto para soñar!"},
+ {id:"rosa",name:"Rosa",species:"Ovejita florista",title:"La casa de las flores",room:"Plantas y flores",theme:"Fairy Cottage",accent:"#a1c9a1",budget:1000,need:9,fee:660,unlock:7,story:"Las flores me acompañan desde pequeña. Quiero crear un pequeño paraíso botánico dentro de casa.",review:"¡Se nota el cariño que has puesto en cada planta!"},
+ {id:"nilo",name:"Nilo",species:"Mapache arquitecto",title:"El gran proyecto final",room:"Salones",theme:"Royal Tea Party",accent:"#d6b995",budget:1180,need:10,fee:850,unlock:9,story:"Quiero una casa espectacular, pero que siga sintiéndose como un verdadero hogar. ¿Serás capaz?",review:"Tu trabajo ha hecho historia en Villa Algodón. ¡Enhorabuena!"}
+];
+var villaAgencyCache=null;
+function villaAgencyCompany(){
+ if(villaAgencyCache)return villaAgencyCache;
+ let old=p("agency-company");
+ if(!old||old.version!==1||!Array.isArray(old.completed)||typeof old.revenue!=="number"){
+  old={version:1,name:"Cotton & Co.",revenue:0,xp:0,reputation:0,completed:[],active:null,portfolio:[],accepted:[]};
+ }
+ old.completed=old.completed.filter(id=>villaAgencyClients.some(c=>c.id===id));
+ old.accepted=Array.isArray(old.accepted)?old.accepted.filter(id=>villaAgencyClients.some(c=>c.id===id)):[];
+ old.portfolio=Array.isArray(old.portfolio)?old.portfolio:[];
+ if(old.active&&!villaAgencyClients.some(c=>c.id===old.active))old.active=null;
+ return villaAgencyCache=old;
+}
+function villaAgencySave(){h("agency-company",villaAgencyCompany())}
+function villaAgencyLevel(){let c=villaAgencyCompany();return 1+Math.floor(c.xp/320)}
+function villaAgencyTier(){let c=villaAgencyCompany();return c.completed.length>=9?"Estudio de referencia":c.completed.length>=5?"Diseñador sénior":c.completed.length>=2?"Diseñador oficial":"Diseñador en prácticas"}
+function villaAgencyClient(id){return villaAgencyClients.find(x=>x.id===id)||null}
+function villaAgencyHouseKey(id){return "agency-client-"+id}
+function villaAgencyHouse(id){
+ let c=villaAgencyClient(id);if(!c)return;
+ let state=p(villaAgencyHouseKey(id));
+ if(state&&hs(state))return state;
+ let house=be([]);
+ house.n=4;house.day=3;
+ house.wall=c.accent;house.floor="#debea2";
+ house.weather="Soleado";house.season="Primavera";
+ house.houseClient=id;house.projectName=c.title;
+ return house;
+}
+function villaAgencyOpenHouse(id){
+ let job=villaAgencyClient(id),state=villaAgencyCompany();
+ if(!job)return;
+ if(!state.completed.includes(id)&&!state.accepted.includes(id)){
+  M("Acepta primero el encargo de "+job.name);return;
+ }
+ if(we)Yt();villaAgencySave();
+ ht(villaAgencyHouseKey(id),villaAgencyHouse(id));
+ P.houseClient=id;P.projectName=job.title;
+ re="agency";villaRoom=job.room;villaCol="";me=0;le="";villaPageSize=84;
+ gt();v();M("Casa 3D de "+job.name+" · Coloca y gira los muebles");
+}
+function villaAgencyAccept(id){
+ let job=villaAgencyClient(id),state=villaAgencyCompany();
+ if(!job||state.completed.includes(id))return;
+ if(state.completed.length<job.unlock){M("Este vecino aún no conoce a tu empresa");return}
+ if(state.active&&state.active!==id){
+  w("Proyecto en curso",'<p>Primero termina o aparca la casa de '+villaAgencyClient(state.active).name+'.</p>'+
+  f(Ga,"Volver al encargo en curso",()=>villaAgencyOpenHouse(state.active),"wide hot")+
+  f(Jn,"Ver la agencia",j,"wide"));return;
+ }
+ state.active=id;
+ if(!state.accepted.includes(id))state.accepted.push(id);
+ villaAgencySave();villaAgencyOpenHouse(id);
+}
+function villaAgencyStatus(job){
+ let items=P.list.filter(x=>ot[x.id]),matches=items.filter(x=>ot[x.id].room===job.room),
+  themed=items.filter(x=>ot[x.id].collection===job.theme),
+  variety=new Set(items.map(x=>ot[x.id].room)).size,
+  cost=items.reduce((sum,x)=>sum+villaObjectPrice(x),0),
+  color=items.some(x=>{let hex=new He(x.c),ref=new He(job.accent),one={},two={};hex.getHSL(one);ref.getHSL(two);return Math.abs(one.h-two.h)<.085&&Math.abs(one.l-two.l)<.30});
+ let checks=[
+  {name:"Una casa amueblada ("+items.length+"/"+job.need+")",pass:items.length>=job.need},
+  {name:"Dos muebles de "+job.room+" ("+matches.length+"/2)",pass:matches.length>=2},
+  {name:"Una pieza de "+job.theme+" ("+themed.length+"/1)",pass:themed.length>=1},
+  {name:"Combinar al menos 2 tipos de muebles",pass:variety>=2},
+  {name:"Respetar el presupuesto ("+cost+"/"+job.budget+")",pass:cost<=job.budget}
+ ];
+ const valid=Vi(P.list,P.n);
+ let stars=checks.filter(check=>check.pass).length;
+ return {items,matches,themed,variety,cost,color,checks,stars,valid,deliverable:stars>=3&&valid&&items.length>=job.need&&matches.length>=2&&cost<=job.budget};
+}
+function villaAgencyBrief(){
+ const job=villaAgencyClient(P?.houseClient);if(!job)return villaAgencyOffice();
+ const result=villaAgencyStatus(job);
+ let tasks=result.checks.map(c=>'<div class="va-check '+(c.pass?"va-pass":"")+'"><span>'+(c.pass?"✓":"○")+'</span>'+c.name+'</div>').join("");
+ w("Encargo de "+job.name,
+ '<div class="va-brief-client"><strong>'+job.name+'</strong><small>'+job.species+'</small></div>'+
+ '<h3>'+job.title+'</h3><p class="va-quote">“'+job.story+'”</p>'+
+ '<p><b>Estilo:</b> '+job.theme+' · <b>Estancia:</b> '+job.room+'</p>'+
+ '<p><b>Presupuesto:</b> '+job.budget+' botones · <b>Honorarios:</b> hasta '+job.fee+' botones</p>'+
+ '<div class="va-brief-checks">'+tasks+'</div>'+
+ '<p>Se puede guardar y continuar otro día. Todos los muebles y las paredes se editan en 3D.</p>'+
+ f(Lc,"Mostrar muebles de "+job.room,()=>{A();villaRoom=job.room;villaCol="";me=0;le="";Ie=false;v()},"wide hot")+
+ f(Hi,"Evaluar la casa",villaAgencyReview,"wide")+
+ f(Jn,"Volver a decorar",A,"wide"));
+}
+function villaAgencyReview(){
+ if(we){M("Confirma el mueble antes de evaluar");return}
+ const job=villaAgencyClient(P?.houseClient);if(!job)return villaAgencyOffice();
+ let res=villaAgencyStatus(job),company=villaAgencyCompany();
+ let items=res.checks.map(c=>'<p class="va-check '+(c.pass?"va-pass":"")+'">'+(c.pass?"✓":"○")+" "+c.name+"</p>").join("");
+ let textHtml='<div class="va-review-stars">'+("★".repeat(res.stars))+("☆".repeat(5-res.stars))+'</div>'+
+ '<p><b>'+job.name+'</b> · '+job.title+'</p>'+
+ '<p>Evaluación de la casa 3D. '+(res.deliverable?"El cliente está preparado para recibirla.":"Mejora los puntos pendientes para entregar el proyecto.")+'</p>'+
+ '<div class="va-brief-checks">'+items+'</div>'+
+ '<p>Gasto estimado: '+res.cost+' / '+job.budget+' · Muebles: '+res.items.length+'</p>';
+ if(company.completed.includes(job.id)){
+  textHtml+='<p>Esta casa ya se entregó. Puedes seguir decorándola y visitarla cuando quieras.</p>'+
+   f(Ga,"Volver al estudio",j,"wide hot");
+ }else if(res.deliverable){
+  textHtml+=f(bn,"Entregar casa y cobrar",()=>villaAgencyDeliver(job.id),"wide hot");
+ }else{
+  textHtml+=f(Lc,"Seguir decorando en 3D",A,"wide");
+ }
+ w("Visita del cliente",textHtml);
+}
+function villaAgencyDeliver(id){
+ if(we)return M("Confirma antes de entregar");
+ let job=villaAgencyClient(id),company=villaAgencyCompany();if(!job||company.completed.includes(id))return;
+ const result=villaAgencyStatus(job);if(!result.deliverable){villaAgencyReview();return}
+ let payout=Math.round(job.fee*(.65+.07*result.stars));
+ let report={id,client:job.name,title:job.title,stars:result.stars,payout,
+   objects:result.items.length,at:new Date().toISOString(),room:job.room,theme:job.theme};
+ company.completed.push(id);company.active=null;company.revenue+=payout;
+ company.xp+=80+result.stars*25;company.reputation+=result.stars*4;
+ company.portfolio.unshift(report);company.portfolio=company.portfolio.slice(0,40);
+ P.agencyReport=report;P.coins=(P.coins||0)+payout;
+ gt(!0);villaAgencySave();
+ j();w("Casa entregada · "+job.name,
+ '<div class="va-review-stars">'+("★".repeat(result.stars))+'</div>'+
+ '<p>“'+job.review+'”</p><p><b>Honorarios:</b> +'+payout+' botones · <b>Experiencia:</b> +'+(80+result.stars*25)+' XP</p>'+
+ '<p>Tu empresa asciende a <b>'+villaAgencyTier()+'</b>. El proyecto queda en tu portafolio y la casa en tu archivo 3D.</p>'+
+ f(Ga,"Volver a mi agencia",j,"wide hot"));
+}
+function villaAgencyAbandon(){
+ let state=villaAgencyCompany(),job=villaAgencyClient(state.active);
+ if(we){M("Confirma o cancela el mueble primero");return}
+ gt(true);state.active=null;villaAgencySave();
+ j();M(job?"Proyecto archivado. Tu decoración 3D permanece guardada.":"Diseño guardado");
+}
+function villaAgencyPortfolio(){
+ const company=villaAgencyCompany();
+ let cards=company.portfolio.map(row=>{
+  const job=villaAgencyClient(row.id);
+  return '<div class="va-portfolio-card"><b>'+row.client+'</b><small>'+row.title+'</small>'+
+   '<p>'+("★".repeat(row.stars))+' · '+row.objects+' muebles · '+row.payout+' botones</p>'+
+   (job?f(Ga,"Visitar casa 3D",()=>villaAgencyOpenHouse(job.id),"wide"):"")+'</div>';
+ }).join("");
+ w("Portafolio de Cotton & Co.",'<p>Hogares diseñados y entregados a tus vecinos.</p>'+
+ (cards||'<p>Todavía no has entregado ninguna casa. Acepta tu primer cliente.</p>')+
+ f(Jn,"Regresar a la oficina",j,"wide"));
+}
+function villaAgencyOffice(){
+ if(we)Yt();
+ const company=villaAgencyCompany();
+ if(!company.active){j();return}
+ villaAgencyOpenHouse(company.active);
+}
+function villaAgencyBoardHTML(){
+ const company=villaAgencyCompany(),n=company.completed.length;
+ let jobs=villaAgencyClients.filter(c=>!company.completed.includes(c.id)),done=villaAgencyClients.filter(c=>company.completed.includes(c.id));
+ return '<div class="va-job-summary"><span><strong>'+n+'</strong><small>Casas entregadas</small></span>'+
+ '<span><strong>'+company.revenue+'</strong><small>Botones ganados</small></span>'+
+ '<span><strong>'+villaAgencyLevel()+'</strong><small>Nivel profesional</small></span></div>'+
+ '<div class="va-board-heading"><b>Tablón de encargos</b><span>'+jobs.filter(c=>c.unlock<=n).length+' disponibles</span></div>'+
+ '<div class="va-client-board">'+jobs.map(job=>{
+   const locked=n<job.unlock,active=company.active===job.id,pause=!!company.active&&!active,
+     label=locked?"Se desbloquea con "+job.unlock+" casas":active?"CONTINUAR PROYECTO":pause?"Primero termina el encargo actual":"ACEPTAR ENCARGO";
+   return '<div class="va-client-card '+(locked?"va-locked":"")+(active?" va-active":"")+'">'+
+   '<div class="va-client-avatar" aria-hidden="true">'+job.name.charAt(0)+'</div>'+
+   '<div class="va-client-details"><b>'+job.name+'</b><small>'+job.species+'</small><strong>'+job.title+'</strong>'+
+   '<small>'+job.room+' · '+job.theme+' · Hasta '+job.fee+' botones</small></div>'+
+   f(locked?ka:active?bn:Ga,label,()=>{if(!locked&&!pause)active?villaAgencyOpenHouse(job.id):villaAgencyAccept(job.id);else M(locked?"Completa más casas para desbloquear este cliente":"Tienes un proyecto en curso")},"va-client-cta"+(active?" hot":""))+
+   '</div>'
+ }).join("")+'</div>'+
+ (done.length?'<div class="va-board-heading"><b>Clientes satisfechos</b></div><div class="va-finished-jobs">'+
+ done.map(job=>f(Hi,job.name+" · Ver casa",()=>villaAgencyOpenHouse(job.id),"va-finished-client")).join("")+'</div>':"");
+}
+
 function j(){
  A();Yt();villaAmbientAudio("Soleado");
  re="home";Ke=Ve=Ue=Z=!1;P=be(gc);Vi(P.list,4);Le();te();o={};
