@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
-const gameFile=process.env.VILLA_GAME_PATH||"villa-algodon-2-1.html";
+const gameFile=process.env.VILLA_GAME_PATH||"villa-algodon-2-7.html";
 const html=fs.readFileSync(gameFile,"utf8");
 const site=fs.readFileSync(process.env.VILLA_SITE_PATH||"villa-algodon-web.html","utf8");
 let passed=0;
@@ -77,9 +77,9 @@ test("El editor 3D conserva muebles, materiales, construcción y plantas",()=>{
 });
 test("La página oficial enlaza la versión actual y una descarga HTML real",()=>{
  const links=[...site.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)].map(m=>({href:m[1],tag:m[0]}));
- const playable=links.filter(a=>a.href==="villa-algodon-2-1.html");
- assert(playable.some(a=>!a.tag.includes("download=")),"Enlace para jugar a 2.1");
- assert(playable.some(a=>/download="Villa-Algodon-Cotton-Co-2\.1\.html"/.test(a.tag)),"Descarga de 2.1");
+ const playable=links.filter(a=>a.href==="villa-algodon-2-7.html");
+ assert(playable.some(a=>!a.tag.includes("download=")),"Enlace para jugar a 2.7");
+ assert(playable.some(a=>/download="Villa-Algodon-Cotton-Co-2\.7\.html"/.test(a.tag)),"Descarga de 2.7");
  assert(site.includes('id="agencia"'));assert(site.includes('id="descargas"'));
  assert(fs.existsSync(gameFile),"El destino del juego debe existir");
 });
