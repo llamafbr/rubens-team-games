@@ -43,8 +43,8 @@ test("El editor 3D conserva muebles, materiales y construcción",()=>{
 });
 test("La página oficial conserva los enlaces de juego y descarga",()=>{
  assert(site.includes('href="villa-algodon-2-0.html"'));
- assert(site.includes('download="Villa-Algodon-2-0.html"'));
- assert(site.includes('id="novedades2"'));
+ assert(site.includes('download="Villa-Algodon-Cotton-Co-3D.html"'));
+ assert(site.includes('id="agencia"'));
 });
 test("No hay scripts remotos obligatorios",()=>assert(!/<script[^>]+src="https?:\/\//i.test(html)));
 console.log("Verificaciones superadas:",passed);
