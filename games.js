@@ -1,5 +1,31 @@
 const games = [
   {
+    "id": "lefa-royale",
+    "name": "Lefa Royale",
+    "type": "studio",
+    "tag": "ESTUDIO · ARCADE 3D",
+    "image": "/media/lefa-royale-square.webp",
+    "imageAlt": "Bean, Bubbles y Pickle en el podio de Lefa Royale",
+    "platforms": "Navegador / Windows / Linux / Android",
+    "description": "Un arcade gratuito de carreras y supervivencia. Completa cinco rondas y gana Monedas Lefa para desbloquear recolores en la ruleta.",
+    "credit": "Rubén’S Team Games",
+    "site": "https://r1b2d1n2-glitch.github.io/lefa-royale/",
+    "repo": "https://github.com/r1b2d1n2-glitch/lefa-royale",
+    "color": "#3b86e8",
+    "features": [
+      "Cinco rondas con carreras y pruebas de supervivencia.",
+      "10.000 recolores de los siete personajes, sin premios duplicados.",
+      "Ruleta con Monedas Lefa que se ganan completando partidas."
+    ],
+    "releases": "https://r1b2d1n2-glitch.github.io/lefa-royale/#descargas",
+    "downloads": [
+      {
+        "label": "Jugar en el navegador",
+        "url": "https://r1b2d1n2-glitch.github.io/lefa-royale/jugar/"
+      }
+    ]
+  },
+  {
     "id": "elmore-despues-del-timbre",
     "name": "Elmore después del timbre",
     "type": "studio",

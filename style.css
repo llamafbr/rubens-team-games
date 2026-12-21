@@ -309,3 +309,60 @@ dialog::backdrop { background: #070d18db; backdrop-filter: blur(5px); }
 /* Portada oficial de BoyBerry, sin cartel SVG ni recortes que oculten el título */
 .hero-panel-boyberry img{object-fit:cover;object-position:center center}
 .cover-boyberry img{object-fit:contain;object-position:center;background:#120a20}
+
+.hero-panel.lefa-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  aspect-ratio: auto;
+  min-height: 360px;
+  padding: clamp(24px, 4vw, 66px);
+  gap: clamp(20px, 4vw, 70px);
+  background: radial-gradient(ellipse at 82% 40%, #345cac 0%, transparent 52%), linear-gradient(125deg, #12182f 28%, #242657 75%, #193861);
+  color: #fff3d4;
+  text-decoration: none;
+}
+.lefa-feature-copy { max-width: 39rem; }
+.lefa-feature-copy strong {
+  display: block;
+  color: #ffda50;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 900;
+  line-height: .95;
+}
+.lefa-feature-copy p {
+  max-width: 32ch;
+  margin: 1.05rem 0 1.4rem;
+  color: #eef1ff;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+}
+.lefa-feature .lefa-feature-button {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  transform: none;
+  padding: .67em 1.05em;
+  border-color: #ffd953;
+  background: #ffd953;
+  color: #211b32;
+  box-shadow: 0 4px 0 #b37626;
+}
+.lefa-feature:hover .lefa-feature-button,
+.lefa-feature:focus-visible .lefa-feature-button { background: #fff0a7; }
+.lefa-feature-art {
+  justify-self: center;
+  width: min(100%, 300px);
+  overflow: hidden;
+  border: 2px solid #aebeff;
+  border-radius: 16px;
+  box-shadow: 0 15px 44px #0b111fa8;
+}
+.lefa-feature-art img { height: auto; }
+@media (max-width: 680px) {
+  .hero-panel.lefa-feature { grid-template-columns: 1fr; min-height: 0; gap: 20px; }
+  .lefa-feature-art { grid-row: 1; width: min(100%, 260px); }
+  .lefa-feature-copy { text-align: center; justify-self: center; }
+}
