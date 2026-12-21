@@ -14,8 +14,7 @@ const games = [
     "color": "#3b86e8",
     "features": [
       "Cinco rondas con carreras y pruebas de supervivencia.",
-      "10.000 recolores de los siete personajes, sin premios duplicados.",
-      "Ruleta con Monedas Lefa que se ganan completando partidas."
+        "Ruleta con Monedas Lefa que se ganan completando partidas."
     ],
     "releases": "https://r1b2d1n2-glitch.github.io/lefa-royale/#descargas",
     "downloads": [
